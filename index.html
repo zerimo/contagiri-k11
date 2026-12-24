@@ -68,10 +68,10 @@ const $=i=>document.getElementById(i);
 const B=[
  ["1.0 dal 1992 al 1998",[3.412,1.958,1.323,1.028,.850],4.050],
  ["1.0 dal 1998 al 2000",[3.062,1.826,1.207,.927,.756],4.471],
- ["1.0 dal 2000 (finale da verificare)",[3.333,1.782,1.207,.902,.756],4.471],
+ ["1.0 dal 2000 (verificato con i diari)",[3.333,1.782,1.207,.902,.756],4.471],
  ["1.3",[3.333,1.955,1.286,.927,.756],3.895]];
-let c={box:0,r:[...B[0][1]],fin:B[0][2],tw:155,ta:70,tr:13,look:"auto",cor:0,up:3000,red:6000};
-try{Object.assign(c,JSON.parse(localStorage.k11||"{}"))}catch{}
+let c={ver:2,box:2,r:[...B[2][1]],fin:B[2][2],tw:165,ta:60,tr:14,look:"auto",cor:0,up:3000,red:6000};
+try{const o=JSON.parse(localStorage.k11||"{}");if(o.ver===2)Object.assign(c,o);else for(const k of["up","red","look"])if(k in o)c[k]=o[k]}catch{} // le vecchie misure di cambio e gomme non valgono più
 const save=()=>{try{localStorage.k11=JSON.stringify(c)}catch{}};
 const num=["fin","tw","ta","tr","cor","up","red"];
 $("box").innerHTML=B.map((b,i)=>`<option value="${i}">${b[0]}</option>`).join("");
@@ -85,7 +85,7 @@ num.forEach(k=>$(k).oninput=e=>pos(e,v=>c[k]=v));
 c.r.forEach((_,i)=>$("r"+i).oninput=e=>pos(e,v=>c.r[i]=v));
 
 // ---- ascolto del motore ----
-let ac=null,ms=null,an=null,db=null,W=null,hz=1,pr=[1,1,1,1,1,1].map(x=>x/6),sc=[0,0,0,0,0],snd=0,hist=[],heardAt=0,off=[],log=null,lastA=0,micTry=0;
+let ac=null,ms=null,an=null,db=null,W=null,hz=1,pr=[1,1,1,1,1,1].map(x=>x/6),snd=0,hist=[],heardAt=0,off=[],log=null,lastA=0,micTry=0;
 const NB=650;
 async function micOn(){const id=++micTry;try{
   if(!navigator.mediaDevices)throw 0;
@@ -95,7 +95,7 @@ async function micOn(){const id=++micTry;try{
   an=ac.createAnalyser();an.fftSize=ac.sampleRate>50000?32768:16384;an.smoothingTimeConstant=0;an.minDecibels=-160;
   ac.createMediaStreamSource(m).connect(an);hz=ac.sampleRate/an.fftSize;db=new Float32Array(an.frequencyBinCount);
  }catch{if(id===micTry){micOff();$("hear").textContent="Microfono non disponibile: marcia stimata dalla velocità"}}}
-function micOff(){micTry++;ms?.getTracks().forEach(t=>t.stop());ac?.close().catch(()=>{});ac=ms=an=W=null;pr=pr.map(()=>1/6);sc=[0,0,0,0,0];snd=0;hist=[];off=[];$("hear").textContent="Microfono spento"}
+function micOff(){micTry++;ms?.getTracks().forEach(t=>t.stop());ac?.close().catch(()=>{});ac=ms=an=W=null;pr=pr.map(()=>1/6);snd=0;hist=[];off=[];$("hear").textContent="Microfono spento"}
 // spettro in dB sopra il rumore locale (mediana delle frequenze vicine)
 function whiten(){an.getFloatFrequencyData(db);const n=Math.ceil(NB/hz),h=Math.round(35/hz),o=new Float32Array(n);
  for(let i=0;i<n;i++){const a=Array.from(db.subarray(Math.max(1,i-h),i+h+1)).sort((x,y)=>x-y),d=db[i]-a[a.length>>1];o[i]=Number.isFinite(d)?Math.max(0,Math.min(25,d)):0}
@@ -103,14 +103,30 @@ function whiten(){an.getFloatFrequencyData(db);const n=Math.ceil(NB/hz),h=Math.r
 const peak=(f,tol)=>{const a=Math.max(1,Math.min(Math.floor(f*(1-tol)/hz),Math.round(f/hz))),b=Math.max(Math.ceil(f*(1+tol)/hz),a);let m=0,k=a;for(let i=a;i<=b&&i<W.length;i++)if(W[i]>m){m=W[i];k=i}return[m,k*hz]};
 // 4 cilindri: 2 scoppi al giro, quindi f = giri/30, con armoniche 2f e 3f
 const score=(n,tol)=>peak(n/30,tol)[0]+.4*peak(n/15,tol)[0]+.2*peak(n/10,tol)[0];
-const IDLE=14; // punteggio di riferimento di "nessuna marcia corrisponde"
+// rumore medio di strada della Micra, ricavato dai diari: un valore ogni 2,93 Hz
+const ROAD=[0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.4,0.5,0.6,0.6,0.7,0.8,1.5,2.6,3.8,5.1,6.2,6.7,7.2,7.3,7.1,6.6,5.8,4.8,3.6,2.7,2.1,1.9,1.9,1.9,1.9,1.8,1.5,1.2,1.1,1.0,1.1,1.2,1.3,1.4,1.6,2.0,2.5,3.2,3.9,4.4,4.8,4.8,4.6,4.3,4.0,3.7,3.3,2.9,2.5,2.0,1.5,1.1,0.9,0.8,0.8,0.8,1.0,1.2,1.4,1.8,2.0,2.2,2.4,2.4,2.2,2.1,2.0,1.8,1.7,1.5,1.4,1.3,1.1,1.1,1.1,1.3,1.7,2.2,2.7,3.0,3.0,2.8,2.5,2.4,2.3,2.4,2.3,2.0,1.6,1.3,1.1,1.1,1.2,1.4,1.6,1.9,2.2,2.5,2.7,2.8,2.6,2.3,2.0,1.7,1.6,1.5,1.6,1.7,1.8,1.9,2.0,2.1,2.2,2.2,2.1,2.0,1.9,1.8,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.5,1.5,1.6,1.5,1.5,1.5,1.4,1.4,1.3,1.4,1.4,1.4,1.5,1.6,1.8,2.0,2.1,2.3,2.3,2.4,2.3,2.3,2.2,2.1,2.0,1.8,1.7,1.6,1.6,1.5,1.6,1.6,1.7,1.7,1.7,1.7,1.8,1.8,1.9,1.9,1.9,1.9,1.8,1.7,1.6,1.5,1.4,1.5,1.5,1.6,1.6,1.7,1.7,1.7,1.7,1.8,1.8,1.9,1.9,1.9,1.8,1.6,1.4,1.3,1.2,1.1,1.1,1.1,1.2,1.3,1.5,1.7,1.9,2.0,2.1,2.1,2.0,1.9,1.8,1.7,1.6,1.6,1.6,1.6,1.6,1.7,1.7,1.7];
+const road=f=>ROAD[Math.min(ROAD.length-1,Math.round(f/2.9297))];
+// quanto la frequenza f spicca sopra il rumore di strada
+const over=(W,f,z,tol=.012)=>{if(f<20||f>640)return 0;let m=-99;for(let k=-2;k<=2;k++){const q=f*(1+tol*k/2)/z,i=Math.floor(q),u=q-i,a=(W[i]??0)-road(i*z),b=(W[i+1]??0)-road((i+1)*z);m=Math.max(m,a+(b-a)*u)}return m};
+// probabilità delle 5 marce e della folle: suono (scoppi e armoniche), giri plausibili, marcia di prima
+function classify(p,W,z,v,dt){
+ const l=c.r.map((_,i)=>{const n=rpmOf(v,i),f=n/30,q=over(W,f,z)+.5*over(W,1.5*f,z)+.6*over(W,2*f,z)+.2*over(W,3*f,z);
+  return q/5-(n<900||n>c.red+300?8:0)-Math.max(0,(n-4500)/800)-Math.max(0,(1400-n)/250)});
+ const q0=f=>over(W,f,z)+.6*over(W,2*f,z);l.push(q0(27.5)/5-2);
+ const st=Math.pow(.96,dt/.53),a=[0,1,2,3,4,5].map(i=>{let t=0;for(let j=0;j<6;j++){const w=k=>i===5||k===5||Math.abs(i-k)===1?1:.25;if(i===j){t+=p[j]*st;continue}
+   let sum=0;for(let k=0;k<6;k++)if(k!==j)sum+=j===5||k===5||Math.abs(k-j)===1?1:.25;t+=p[j]*(1-st)*(j===5?1:w(j))/sum}return t});
+ const mx=Math.max(...l),k=dt/.53,o=a.map((x,i)=>x*Math.exp((l[i]-mx)*k)),S=o.reduce((x,y)=>x+y,0);return o.map(x=>x/S)}
+// giri dal solo suono; al minimo la 2ª armonica è più forte, quindi controlla anche la metà
+function bySound(prev){let b=0,bs=0;for(let n=700;n<6500;n*=1.012){const q=score(n,.006);if(q>bs){bs=q;b=n}}
+ if(b>1300&&b<2300&&peak(b/60,.03)[0]>.6*peak(b/30,.01)[0])b=peak(b/60,.03)[1]*30;
+ // la mezza armonica può ingannare: se il doppio è più forte e più vicino alla lettura di prima, vale quello
+ else if(b>1100&&b<2200&&prev&&peak(b/15,.01)[0]>peak(b/30,.01)[0]&&Math.abs(Math.log(2*b/prev))<Math.abs(Math.log(b/prev)))b*=2;
+ return bs>18?b:0}
+let lastC=0;
 function listen(now){if(!an||now-lastA<100)return;lastA=now;W=whiten();
  const ok=fix&&v*3.6>=5;
- let b=0,bs=0;for(let n=750;n<6500;n*=1.012){const q=score(n,.006);if(q>bs){bs=q;b=n}}
- hist.push(bs>18?b:0);if(hist.length>7)hist.shift();const m=[...hist].sort((x,y)=>x-y)[hist.length>>1];snd=m;if(m)heardAt=now;
- if(ok){sc=c.r.map((_,i)=>{const n=rpmOf(v,i);return n<750||n>c.red+600?-20:score(n,.025)});
-  const far=m&&hist.every(h=>h&&Math.abs(h/m-1)<.04)&&c.r.every((_,i)=>Math.abs(m/rpmOf(v,i)-1)>.05); // il motore gira stabile lontano da ogni marcia
-  const l=[...sc,far?Math.max(IDLE,bs):IDLE],t=pr.map((p,i)=>.94*p+.06*(1-p)/5),q=t.map((p,i)=>p*Math.exp((l[i]-IDLE)/12)),z=q.reduce((x,y)=>x+y,0);pr=q.map(x=>x/z);
+ hist.push(bySound(snd));if(hist.length>7)hist.shift();const m=[...hist].sort((x,y)=>x-y)[hist.length>>1];snd=m;if(m)heardAt=now;
+ if(ok){if(now-lastC>=250){pr=classify(pr,W,hz,v,Math.min(1,(now-lastC)/1000));lastC=now}
   const g=heard();if(g!==null&&g<5&&Math.abs(acc)<.4){const f=rpmOf(v,g)/30,[d,pf]=peak(f,.04);if(d>10){off.push(pf/f-1);if(off.length>150)off.shift()}}
  }else pr=pr.map(()=>1/6);
  if(log&&log.length<2400&&now-log.at>=500){log.at=now;log.push([(now-log.t0)/1000,v*3.6,...pr,snd,...W].map(x=>+x.toFixed(2)).join(","))}
@@ -204,7 +220,7 @@ function tick(now){requestAnimationFrame(tick);needle(now);
  else if(watch!==null&&fix)say("Segnale GPS perso.");
  if(!live&&fix&&watch!==null)v=0;
  listen(now);auto(now);
- const mv=live&&v*3.6>=5,h=heard(),free=lock===null&&an&&(!mv||h===5),ok=mv&&!free,n=ok?rpmOf(v,gear):free?snd:0,R=x=>Math.round(x/50)*50;
+ const mv=live&&v*3.6>=5,h=heard(),free=lock===null&&an&&(!mv||h===5),ok=mv&&!free,n=ok?rpmOf(v,gear):free&&(!mv||snd<1300)?snd:0,R=x=>Math.round(x/50)*50;
  $("rpm").textContent=n?R(n):"—";$("kmh").textContent=live?Math.round(v*3.6):"—";
  $("gear").textContent=ok||lock!==null?gear+1+"ª":"—";$("mode").textContent=lock!==null?"bloccata":free?(mv?"folle o frizione":"dal suono"):h!==null?"dal suono":"stimata";
  $("m").classList.toggle("over",n>=c.red);
