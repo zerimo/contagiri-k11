@@ -276,14 +276,15 @@ function tick(now){requestAnimationFrame(tick);needle(now);
  listen(now);auto(now);
  const mv=live&&v*3.6>=5,h=heard(),free=lock===null&&an&&(!mv||h===5),ok=mv&&!free,n0=ok?rpmOf(v,gear)*(h===gear?1+adj:1):free&&(!mv||snd<1300)?snd:0,[n,approx]=keep(n0,now,mv,dt),R=x=>Math.round(x/50)*50;
  $("rpm").textContent=n?(approx?"≈":"")+R(n):"—";$("kmh").textContent=live?Math.round(v*3.6):"—";
- $("gear").textContent=ok||lock!==null?gear+1+"ª":"—";$("mode").textContent=lock!==null?"bloccata":free?(mv?"folle o frizione":approx?"non sentito":"dal suono"):h!==null?"dal suono":"stimata";
+ const neu=!ok&&lock===null&&(n>0||free&&mv); // motore acceso senza marcia: folle
+ $("gear").textContent=ok||lock!==null?gear+1+"ª":neu?"N":"—";$("mode").textContent=lock!==null?"bloccata":free?(mv?"folle o frizione":approx?"non sentito":n?"dal suono":"motore spento?"):h!==null?"dal suono":"stimata";
  $("m").classList.toggle("over",n>=c.red);
  // solo con la marcia certa: con quella stimata la luce non avrebbe senso
  const th=c[c.shift],sure=th&&ok&&n&&gear<4&&(h!==null||lock!==null||demo),sg=sure?Math.max(0,Math.min(7,Math.floor((n-th*.75)/(th*.25)*7))):0,hit=sure&&n>=th;
  const L=$("sl");L.className=(c.shift==="off"?"no ":"")+c.shift+(hit?" now":"");for(let i=0;i<7;i++)L.children[i].className=i<sg?(c.shift==="eco"||i<4?"a":"b"):"";
  shown=[ok&&(h!==null||lock!==null)?gear+1:h===5?0:-1,n];
  if(c.sample){const q=log?Math.floor((now-log.t0)/1000):0,t=!log?"Registrazione ferma":log.length>=4800?"Diario pieno: salvalo":`Registro ${Math.floor(q/60)}:${String(q%60).padStart(2,"0")}, marcia ${real>0?real:{0:"N","-1":"non indicata","-2":"R"}[real]}`;if($("ss").textContent!==t)$("ss").textContent=t}
- want=n;$("gd").textContent=ok||lock!==null?gear+1:free&&mv?"N":"—";
+ want=n;$("gd").textContent=ok||lock!==null?gear+1:neu?"N":"—";
  rows.forEach((b,i)=>{const q=mv?rpmOf(v,i):0;b.children[1].style.width=Math.min(100,q/MAX*100)+"%";b.children[2].textContent=mv?(q>9000?"oltre":R(q)):"—";
   b.classList.toggle("on",(ok||lock!==null)&&i===gear);b.classList.toggle("hot",q>=c.red);b.setAttribute("aria-pressed",lock===i)});
 }
