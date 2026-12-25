@@ -22,28 +22,39 @@ svg{display:block;width:100%}
 .act button{flex:1;min-height:56px;border:1px solid var(--dim);border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:600}
 #go{background:var(--go);border-color:var(--go);color:#101312}
 #ear{margin:18px 0}#ear p{margin:0 0 8px}#ear canvas{display:block;width:100%;height:130px;background:#1d221f}#rec{min-height:48px;width:100%;margin-top:10px;border:1px solid var(--dim);border-radius:8px;background:none;color:var(--ink);font:inherit}
+#sl{display:flex;gap:6px;margin:2px 0 8px}#sl i{flex:1;height:12px;border-radius:3px;background:#20251f}#sl.no{visibility:hidden}
+#sl i.a{background:#3fd06a}#sl i.b{background:#ffb01a}#sl.now i{background:#ff3b3b;animation:fl .5s steps(2,jump-none) infinite}#sl.eco.now i{background:#3fd06a;animation:none}
+@keyframes fl{from{opacity:1}to{opacity:.25}}@media(prefers-reduced-motion:reduce){#sl.now i{animation:none}}
+#smp{margin:6px 0 14px}#smp p{margin:0 0 8px}#gb{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
+#ga{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}#ga button{min-height:84px;border:2px solid var(--ink);border-radius:8px;background:#1d221f;color:var(--ink);font:inherit;font-size:24px;font-weight:700;touch-action:manipulation}#ga button:active{background:var(--ink);color:#101312}
+#gb button{touch-action:manipulation;min-height:64px;border:1px solid var(--dim);border-radius:8px;background:#1d221f;color:var(--ink);font:inherit;font-size:28px;font-weight:700}#gb button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:#101312}
+#smp #rec{min-height:56px;margin:0 0 4px;font-weight:600}#rec.on{background:#e02a2a;border-color:#e02a2a;color:#fff}
+.smp #gears{display:none}.bar #smp{order:1}
 #bar{display:none}
 .bar main{display:flex;flex-direction:column;max-width:900px}.bar #dial{display:none}.bar #bar{display:block}
 .bar .pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;margin:6px 0 10px;font-size:15px;color:var(--dim)}
 .bar .pair span{display:block}.bar .pair>span{text-align:left}.bar .pair b{display:block;color:var(--ink);font-size:clamp(36px,11vw,76px);line-height:1}
 .bar .pair>span:nth-child(3){order:2;text-align:center}.bar .pair>span:nth-child(2){order:3;text-align:right}.bar #gear{color:var(--go);font-size:clamp(60px,20vw,104px)}
 .bar .pair #rpm{font-size:clamp(36px,11vw,76px)}
-.bar.over #rpm,.over #rpm{color:var(--red)}.bar .act{margin:4px 0 14px;order:1}.bar #gears{order:2}.bar #ear{order:3}.bar details{order:4}
+.bar.over #rpm,.over #rpm{color:var(--red)}.bar .act{margin:4px 0 14px;order:1}.short #gb{grid-template-columns:repeat(9,1fr);gap:4px}.short #ga button{min-height:64px}.short #gb button{min-height:56px;font-size:22px}.bar #gears{order:2}.bar #ear{order:3}.bar details{order:4}
 .short #st{font-size:13px;min-height:18px}.short main{padding-top:6px}.short .act button{min-height:48px}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}
+[hidden]{display:none!important}
 label{display:grid;grid-template-columns:1fr 130px;gap:12px;align-items:center;margin:8px 0}
 label.w{grid-template-columns:1fr}
 input,select{width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--dim);border-radius:6px;background:#1d221f;color:var(--ink);font:inherit}
 .n{color:var(--dim);font-size:14px}
-@media(orientation:landscape) and (max-height:520px){main{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}#st,details,#ear{grid-column:1/-1}.act{grid-column:1/-1}#dial{max-height:290px}.pair{font-size:15px}.g{min-height:44px}}
+@media(orientation:landscape) and (max-height:520px){main{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}#st,details,#ear,#smp{grid-column:1/-1}.act{grid-column:1/-1}#dial{max-height:290px}.pair{font-size:15px}.g{min-height:44px}}
 </style></head><body><main id="m">
 <p id="st" role="status">Premi Avvia e consenti la posizione.</p>
 <section>
+<div id="sl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <svg id="dial" viewBox="0 0 400 400" aria-hidden="true"></svg>
 <svg id="bar" viewBox="0 0 400 92" aria-hidden="true"></svg>
 <div class="pair"><span><b id="rpm">—</b> giri</span><span><b id="kmh">—</b> km/h</span><span><b id="gear">—</b> <span id="mode">stimata</span></span></div>
 </section>
+<section id="smp" hidden><p><b>Marcia inserita</b> <span class="n">la tocca solo il passeggero</span></p><div id="ga"><button data-d="-1">▼ Scala</button><button data-d="1">▲ Sali</button></div><div id="gb"></div><p id="ss">Registrazione ferma</p></section>
 <section id="gears"></section>
 <div class="act"><button id="go">Avvia</button><button id="demo">Prova simulata</button></div>
 <section id="ear"><p><b id="hear">Microfono spento</b></p><canvas id="sp" role="img" aria-label="Spettro del suono con le frequenze attese per ogni marcia"></canvas>
@@ -51,6 +62,13 @@ input,select{width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--
 <button id="rec">Registra diario di prova</button></section>
 <details><summary>Regolazioni</summary>
 <label class="w">Quadrante<select id="look"><option value="auto">Automatico: barra a schermo diviso</option><option value="dial">Sempre lancetta</option><option value="bar">Sempre barra</option></select></label>
+<label class="w">Modalità campione (marcia inserita)<select id="sample"><option value="0">Spenta</option><option value="1">Accesa: pulsanti per il passeggero</option></select></label>
+<label class="w smpf">Auto del campione<input id="car" type="text" maxlength="30" autocomplete="off"></label>
+<label class="w smpf">Condizioni, ad esempio pioggia<input id="cond" type="text" maxlength="40" autocomplete="off"></label>
+<label class="w">Avvio<select id="auto"><option value="1">Automatico all’apertura</option><option value="0">Solo con il pulsante</option></select></label>
+<label class="w">Luce di cambiata<select id="shift"><option value="eco">Consumi</option><option value="sport">Sportiva</option><option value="off">Spenta</option></select></label>
+<label>Soglia consumi (giri)<input id="eco" type="number" step="100" inputmode="numeric"></label>
+<label>Soglia sportiva (giri)<input id="sport" type="number" step="100" inputmode="numeric"></label>
 <label class="w">Cambio<select id="box"></select></label>
 <div id="ratios"></div>
 <label>Rapporto finale<input id="fin" type="number" step="0.001" inputmode="decimal"></label>
@@ -70,10 +88,10 @@ const B=[
  ["1.0 dal 1998 al 2000",[3.062,1.826,1.207,.927,.756],4.471],
  ["1.0 dal 2000 (verificato con i diari)",[3.333,1.782,1.207,.902,.756],4.471],
  ["1.3",[3.333,1.955,1.286,.927,.756],3.895]];
-let c={ver:2,box:2,r:[...B[2][1]],fin:B[2][2],tw:165,ta:60,tr:14,look:"auto",cor:0,up:3000,red:6000};
+let c={ver:2,box:2,r:[...B[2][1]],fin:B[2][2],tw:165,ta:60,tr:14,look:"auto",sample:0,car:"Micra K11",cond:"",auto:1,shift:"eco",eco:2500,sport:5500,cor:0,up:3000,red:6000};
 try{const o=JSON.parse(localStorage.k11||"{}");if(o.ver===2)Object.assign(c,o);else for(const k of["up","red","look"])if(k in o)c[k]=o[k]}catch{} // le vecchie misure di cambio e gomme non valgono più
 const save=()=>{try{localStorage.k11=JSON.stringify(c)}catch{}};
-const num=["fin","tw","ta","tr","cor","up","red"];
+const num=["fin","tw","ta","tr","cor","up","red","eco","sport"];
 $("box").innerHTML=B.map((b,i)=>`<option value="${i}">${b[0]}</option>`).join("");
 $("ratios").innerHTML=c.r.map((_,i)=>`<label>${i+1}ª marcia<input id="r${i}" type="number" step="0.001" inputmode="decimal"></label>`).join("");
 $("gears").innerHTML=c.r.map((_,i)=>`<button class="g" data-i="${i}" aria-label="Marcia ${i+1}"><span>${i+1}ª</span><i></i><span>—</span></button>`).join("");
@@ -85,40 +103,56 @@ num.forEach(k=>$(k).oninput=e=>pos(e,v=>c[k]=v));
 c.r.forEach((_,i)=>$("r"+i).oninput=e=>pos(e,v=>c.r[i]=v));
 
 // ---- ascolto del motore ----
+let shown=[-1,0]; // marcia (0 folle, -1 incerta) e giri mostrati dall'app
+const fileName=()=>{const d=new Date(),z=x=>String(x).padStart(2,"0"),w=[c.car||"auto",c.cond].map(x=>x.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")).filter(Boolean).join("_");return`${w}_${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.csv`};
 let ac=null,ms=null,an=null,db=null,W=null,hz=1,pr=[1,1,1,1,1,1].map(x=>x/6),snd=0,hist=[],heardAt=0,off=[],log=null,lastA=0,micTry=0;
 const NB=650;
 async function micOn(){const id=++micTry;try{
   if(!navigator.mediaDevices)throw 0;
   const m=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
   if(id!==micTry){m.getTracks().forEach(t=>t.stop());return}
-  ms=m;ac=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();if(id!==micTry)return;
+  ms=m;ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume();if(ac.state!=="running"){setTimeout(()=>{if(ac&&ac.state!=="running")$("hear").textContent="Tocca lo schermo per attivare l’ascolto"},900);addEventListener("pointerdown",()=>ac?.resume(),{once:true})}
   an=ac.createAnalyser();an.fftSize=ac.sampleRate>50000?32768:16384;an.smoothingTimeConstant=0;an.minDecibels=-160;
   ac.createMediaStreamSource(m).connect(an);hz=ac.sampleRate/an.fftSize;db=new Float32Array(an.frequencyBinCount);
  }catch{if(id===micTry){micOff();$("hear").textContent="Microfono non disponibile: marcia stimata dalla velocità"}}}
-function micOff(){micTry++;ms?.getTracks().forEach(t=>t.stop());ac?.close().catch(()=>{});ac=ms=an=W=null;pr=pr.map(()=>1/6);snd=0;hist=[];off=[];$("hear").textContent="Microfono spento"}
+function micOff(){micTry++;ms?.getTracks().forEach(t=>t.stop());ac?.close().catch(()=>{});ac=ms=an=W=null;pr=pr.map(()=>1/6);snd=0;hist=[];off=[];adj=0;$("hear").textContent="Microfono spento"}
 // spettro in dB sopra il rumore locale (mediana delle frequenze vicine)
 function whiten(){an.getFloatFrequencyData(db);const n=Math.ceil(NB/hz),h=Math.round(35/hz),o=new Float32Array(n);
  for(let i=0;i<n;i++){const a=Array.from(db.subarray(Math.max(1,i-h),i+h+1)).sort((x,y)=>x-y),d=db[i]-a[a.length>>1];o[i]=Number.isFinite(d)?Math.max(0,Math.min(25,d)):0}
  return o}
 const peak=(f,tol)=>{const a=Math.max(1,Math.min(Math.floor(f*(1-tol)/hz),Math.round(f/hz))),b=Math.max(Math.ceil(f*(1+tol)/hz),a);let m=0,k=a;for(let i=a;i<=b&&i<W.length;i++)if(W[i]>m){m=W[i];k=i}return[m,k*hz]};
+// fino a 4 kHz, un valore ogni 4 righe: serve a cercare il fischio degli ingranaggi, solo nei campioni
+const HI=4000,hiN=z=>Math.floor((HI-NB)/z/4);
+function high(){const o=[],a=Math.ceil(NB/hz);for(let k=0;k<hiN(hz);k++){const i=a+k*4,q=Array.from(db.subarray(i-20,i+24)).sort((x,y)=>x-y)[22],m=Math.max(db[i],db[i+1],db[i+2],db[i+3])-q;o.push(Number.isFinite(m)?Math.max(0,Math.min(40,m)):0)}return o}
 // 4 cilindri: 2 scoppi al giro, quindi f = giri/30, con armoniche 2f e 3f
 const score=(n,tol)=>peak(n/30,tol)[0]+.4*peak(n/15,tol)[0]+.2*peak(n/10,tol)[0];
 // rumore medio di strada della Micra, ricavato dai diari: un valore ogni 2,93 Hz
 const ROAD=[0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.4,0.5,0.6,0.6,0.7,0.8,1.5,2.6,3.8,5.1,6.2,6.7,7.2,7.3,7.1,6.6,5.8,4.8,3.6,2.7,2.1,1.9,1.9,1.9,1.9,1.8,1.5,1.2,1.1,1.0,1.1,1.2,1.3,1.4,1.6,2.0,2.5,3.2,3.9,4.4,4.8,4.8,4.6,4.3,4.0,3.7,3.3,2.9,2.5,2.0,1.5,1.1,0.9,0.8,0.8,0.8,1.0,1.2,1.4,1.8,2.0,2.2,2.4,2.4,2.2,2.1,2.0,1.8,1.7,1.5,1.4,1.3,1.1,1.1,1.1,1.3,1.7,2.2,2.7,3.0,3.0,2.8,2.5,2.4,2.3,2.4,2.3,2.0,1.6,1.3,1.1,1.1,1.2,1.4,1.6,1.9,2.2,2.5,2.7,2.8,2.6,2.3,2.0,1.7,1.6,1.5,1.6,1.7,1.8,1.9,2.0,2.1,2.2,2.2,2.1,2.0,1.9,1.8,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.5,1.5,1.6,1.5,1.5,1.5,1.4,1.4,1.3,1.4,1.4,1.4,1.5,1.6,1.8,2.0,2.1,2.3,2.3,2.4,2.3,2.3,2.2,2.1,2.0,1.8,1.7,1.6,1.6,1.5,1.6,1.6,1.7,1.7,1.7,1.7,1.8,1.8,1.9,1.9,1.9,1.9,1.8,1.7,1.6,1.5,1.4,1.5,1.5,1.6,1.6,1.7,1.7,1.7,1.7,1.8,1.8,1.9,1.9,1.9,1.8,1.6,1.4,1.3,1.2,1.1,1.1,1.1,1.2,1.3,1.5,1.7,1.9,2.0,2.1,2.1,2.0,1.9,1.8,1.7,1.6,1.6,1.6,1.6,1.6,1.7,1.7,1.7];
+const ROAD0=[...ROAD];
+// il rumore cambia con asfalto, pioggia e finestrini: si corregge piano, saltando le frequenze del motore
+function learn(W,z,f,dt,tau=60){for(let i=0;i<ROAD.length;i++){const x=i*2.9297;if(f&&[1,1.5,2,3].some(m=>Math.abs(x-m*f)<6+.03*m*f))continue;ROAD[i]+=((W[Math.round(x/z)]??0)-ROAD[i])*Math.min(1,dt/tau)}}
+// scarto tra i giri sentiti e quelli calcolati dal GPS, cercato vicino all'ultimo scarto
+function refine(W,z,f,prev,a=0){let b=0,e=null;const M=Math.min(.14,.05+Math.abs(a)*.1),lo=Math.floor(f*(1-M)/z),hi=Math.ceil(f*(1+M)/z);
+ for(let i=lo;i<=hi;i++){const y=W[i];if(!(y>=W[i-1]&&y>=W[i+1]))continue;const d=W[i-1]-2*y+W[i+1],u=d<0?.5*(W[i-1]-W[i+1])/d:0,x=(i+u)*z/f-1;if(Math.abs(x)>M)continue;
+  const q=y-road(i*z)-60*Math.abs(x-prev);if(y-road(i*z)>6&&q>b){b=q;e=x}}return e}
+let adj=0,adjAt=0;
 const road=f=>ROAD[Math.min(ROAD.length-1,Math.round(f/2.9297))];
 // quanto la frequenza f spicca sopra il rumore di strada
 const over=(W,f,z,tol=.012)=>{if(f<20||f>640)return 0;let m=-99;for(let k=-2;k<=2;k++){const q=f*(1+tol*k/2)/z,i=Math.floor(q),u=q-i,a=(W[i]??0)-road(i*z),b=(W[i+1]??0)-road((i+1)*z);m=Math.max(m,a+(b-a)*u)}return m};
 // probabilità delle 5 marce e della folle: suono (scoppi e armoniche), giri plausibili, marcia di prima
-function classify(p,W,z,v,dt){
- const l=c.r.map((_,i)=>{const n=rpmOf(v,i),f=n/30,q=over(W,f,z)+.5*over(W,1.5*f,z)+.6*over(W,2*f,z)+.2*over(W,3*f,z);
+function classify(p,W,z,v,dt,a=0){
+ const l=c.r.map((_,i)=>{const n=rpmOf(v,i);let q=-99;
+  // in accelerazione il GPS resta indietro: prova anche la velocità di 0,3-1,2 s più avanti
+  for(const d of Math.abs(a)>.35?[0,.3,.6,.9,1.2]:[0]){const f=n/30*(1+Math.max(-.16,Math.min(.16,a*d/v)));q=Math.max(q,over(W,f,z)+.5*over(W,1.5*f,z)+.6*over(W,2*f,z)+.2*over(W,3*f,z)-3*d)}
   return q/5-(n<900||n>c.red+300?8:0)-Math.max(0,(n-4500)/800)-Math.max(0,(1400-n)/250)});
  const q0=f=>over(W,f,z)+.6*over(W,2*f,z);l.push(q0(27.5)/5-2);
- const st=Math.pow(.96,dt/.53),a=[0,1,2,3,4,5].map(i=>{let t=0;for(let j=0;j<6;j++){const w=k=>i===5||k===5||Math.abs(i-k)===1?1:.25;if(i===j){t+=p[j]*st;continue}
+ const st=Math.pow(.96,dt/.53),A=[0,1,2,3,4,5].map(i=>{let t=0;for(let j=0;j<6;j++){const w=k=>i===5||k===5||Math.abs(i-k)===1?1:.25;if(i===j){t+=p[j]*st;continue}
    let sum=0;for(let k=0;k<6;k++)if(k!==j)sum+=j===5||k===5||Math.abs(k-j)===1?1:.25;t+=p[j]*(1-st)*(j===5?1:w(j))/sum}return t});
- const mx=Math.max(...l),k=dt/.53,o=a.map((x,i)=>x*Math.exp((l[i]-mx)*k)),S=o.reduce((x,y)=>x+y,0);return o.map(x=>x/S)}
+ const mx=Math.max(...l),k=dt/.53,o=A.map((x,i)=>x*Math.exp((l[i]-mx)*k)),S=o.reduce((x,y)=>x+y,0);return o.map(x=>x/S)}
 // giri dal solo suono; al minimo la 2ª armonica è più forte, quindi controlla anche la metà
 function bySound(prev){let b=0,bs=0;for(let n=700;n<6500;n*=1.012){const q=score(n,.006);if(q>bs){bs=q;b=n}}
- if(b>1300&&b<2300&&peak(b/60,.03)[0]>.6*peak(b/30,.01)[0])b=peak(b/60,.03)[1]*30;
+ const hm=peak(b/60,.03),idle=prev>600&&prev<1100&&Math.abs(Math.log(b/2/prev))<.12; // se era già al minimo basta una traccia più debole
+ if(b>1300&&b<2300&&(hm[0]>.6*peak(b/30,.01)[0]||idle&&hm[0]>6))b=hm[1]*30;
  // la mezza armonica può ingannare: se il doppio è più forte e più vicino alla lettura di prima, vale quello
  else if(b>1100&&b<2200&&prev&&peak(b/15,.01)[0]>peak(b/30,.01)[0]&&Math.abs(Math.log(2*b/prev))<Math.abs(Math.log(b/prev)))b*=2;
  return bs>18?b:0}
@@ -126,10 +160,12 @@ let lastC=0;
 function listen(now){if(!an||now-lastA<100)return;lastA=now;W=whiten();
  const ok=fix&&v*3.6>=5;
  hist.push(bySound(snd));if(hist.length>7)hist.shift();const m=[...hist].sort((x,y)=>x-y)[hist.length>>1];snd=m;if(m)heardAt=now;
- if(ok){if(now-lastC>=250){pr=classify(pr,W,hz,v,Math.min(1,(now-lastC)/1000));lastC=now}
-  const g=heard();if(g!==null&&g<5&&Math.abs(acc)<.4){const f=rpmOf(v,g)/30,[d,pf]=peak(f,.04);if(d>10){off.push(pf/f-1);if(off.length>150)off.shift()}}
- }else pr=pr.map(()=>1/6);
- if(log&&log.length<2400&&now-log.at>=500){log.at=now;log.push([(now-log.t0)/1000,v*3.6,...pr,snd,...W].map(x=>+x.toFixed(2)).join(","))}
+ if(ok){if(now-lastC>=250){const dt=Math.min(1,(now-lastC)/1000);pr=classify(pr,W,hz,v,dt,acc);lastC=now;const q=heard();learn(W,hz,q===null?0:q<5?rpmOf(v,q)/30*(1+adj):27.5,dt)}
+  const g=heard(),e=g!==null&&g<5?refine(W,hz,rpmOf(v,g)/30,adj,acc):null;
+  if(e!==null){adj+=(e-adj)*.4;adjAt=now}else if(now-adjAt>500)adj*=.9;
+  if(g!==null&&g<5&&Math.abs(acc)<.4){const f=rpmOf(v,g)/30,[d,pf]=peak(f,.04);if(d>10){off.push(pf/f-1);if(off.length>150)off.shift()}}
+ }else{pr=pr.map(()=>1/6);adj=0}
+ if(log&&log.length<4800&&now-log.at>=500){log.at=now;log.push([(now-log.t0)/1000,v*3.6,...pr,snd,c.sample?real:-1,shown[0],shown[1],acc,...W,...(log.hi?high():[])].map(x=>+x.toFixed(2)).join(","))}
  paint(ok)}
 const heard=()=>{if(!an)return null;let i=pr.indexOf(Math.max(...pr));return pr[i]>.7?i:null};
 function paint(ok){const k=$("sp"),d=devicePixelRatio||1,w=k.clientWidth,h=k.clientHeight;if(k.width!==Math.round(w*d)){k.width=Math.round(w*d);k.height=Math.round(h*d)}
@@ -141,10 +177,10 @@ function paint(ok){const k=$("sp"),d=devicePixelRatio||1,w=k.clientWidth,h=k.cli
  const a=[...off].sort((p,q)=>p-q)[off.length>>1];
  $("hear").textContent=!ok?(snd?`Motore sentito: circa ${Math.round(snd/50)*50} giri`:"Motore non riconosciuto"):g===null?"Marcia incerta":g===5?(snd?"Nessuna marcia corrisponde: folle o frizione?":"Motore coperto dal rumore"):`Marcia riconosciuta: ${g+1}ª (${Math.round(pr[g]*100)}%)`;
  $("hint").textContent=off.length>50?`Scarto medio tra suono e GPS: ${(a*100).toFixed(1).replace(".",",")}%. Se resta stabile, sommalo a Correzione giri.`:"Le linee numerate sono le frequenze attese per ogni marcia. Quella giusta cade su un picco."}
-$("rec").onclick=()=>{if(!log){if(!an){$("hear").textContent="Premi prima Avvia e consenti il microfono";return}log=[];log.t0=log.at=performance.now();log.hz=hz;$("rec").textContent="Ferma e salva il diario";return}
- const head=["s","kmh","p1","p2","p3","p4","p5","pfolle","giri_suono",...Array.from({length:Math.ceil(NB/log.hz)},(_,i)=>"hz"+(i*log.hz).toFixed(1))].join(",");
- const cfg="# rapporti "+c.r.join(" ")+" finale "+c.fin+" gomme "+[c.tw,c.ta,c.tr].join("/")+" correzione "+c.cor;
- const a=document.createElement("a"),u=URL.createObjectURL(new Blob([[cfg,head,...log].join("\n")],{type:"text/csv"}));a.href=u;a.download="diario-k11.csv";a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);log=null;$("rec").textContent="Registra diario di prova"};
+$("rec").onclick=()=>{if(!log){if(!an){$("hear").textContent="Premi prima Avvia e consenti il microfono";$("st").textContent="Premi prima Avvia e consenti il microfono";return}log=[];log.t0=log.at=performance.now();log.hz=hz;log.hi=!!c.sample;$("rec").textContent="Ferma e salva il diario";$("rec").classList.add("on");return}
+ const head=["s","kmh","p1","p2","p3","p4","p5","pfolle","giri_suono","marcia_vera","marcia_app","giri_app","acc",...Array.from({length:Math.ceil(NB/log.hz)},(_,i)=>"hz"+(i*log.hz).toFixed(1)),...(log.hi?Array.from({length:hiN(log.hz)},(_,k)=>"alto"+((Math.ceil(NB/log.hz)+k*4+1.5)*log.hz).toFixed(0)):[])].join(",");
+ const cfg="# rapporti "+c.r.join(" ")+" finale "+c.fin+" gomme "+[c.tw,c.ta,c.tr].join("/")+" correzione "+c.cor+(c.sample?" | auto "+c.car.replace(/[,\n]/g," ")+" | condizioni "+c.cond.replace(/[,\n]/g," "):"");
+ const a=document.createElement("a"),u=URL.createObjectURL(new Blob([[cfg,head,...log].join("\n")],{type:"text/csv"}));a.href=u;a.download=c.sample?fileName():"diario-k11.csv";a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);log=null;$("rec").classList.remove("on");$("rec").textContent="Registra diario di prova"};
 
 // circonferenza di rotolamento: circa 3% meno di quella geometrica
 const circ=()=>Math.PI*(c.tr*25.4+2*c.tw*c.ta/100)/1000*.97;
@@ -176,6 +212,16 @@ function dial(){
  $("bar").innerHTML=`<clipPath id="bc"><rect id="bw" x="0" y="0" width="0" height="92"/></clipPath>${q}<g clip-path="url(#bc)">${o}</g>${k}`}
 dial();
 function look(){const sh=innerHeight<600&&innerWidth<620,b=c.look==="bar"||c.look==="auto"&&sh;document.body.classList.toggle("bar",b);document.body.classList.toggle("short",sh)}
+let real=-1; // marcia dichiarata dal passeggero: 1-6, 0 folle, -2 retro, -1 non indicata
+$("gb").innerHTML=[1,2,3,4,5,6,0,-2,-1].map(g=>`<button data-g="${g}" aria-pressed="${g===-1}" aria-label="${g>0?"Marcia "+g:{0:"Folle","-1":"Non so","-2":"Retromarcia"}[g]}">${g>0?g:{0:"N","-1":"?","-2":"R"}[g]}</button>`).join("");
+$("gb").onclick=e=>{const b=e.target.closest("button");if(!b)return;real=+b.dataset.g;for(const x of $("gb").children)x.setAttribute("aria-pressed",x===b)};
+// frecce: N, 1, 2 … 6. Da "?" si parte dalla 1ª salendo e dalla folle scalando
+$("ga").onclick=e=>{const b=e.target.closest("button");if(!b)return;const g=Math.max(0,Math.min(6,Math.max(0,real)+ +b.dataset.d));$("gb").querySelector(`[data-g="${g}"]`).click()};
+function sampling(){const on=!!c.sample;document.body.classList.toggle("smp",on);$("smp").hidden=!on;document.querySelectorAll(".smpf").forEach(x=>x.hidden=!on);(on?$("smp"):$("ear")).append($("rec"))}
+$("sample").value=c.sample;$("sample").onchange=e=>{c.sample=+e.target.value;if(!c.sample)$("gb").lastChild.click();save();sampling()};
+for(const k of["car","cond"]){$(k).value=c[k];$(k).oninput=e=>{c[k]=e.target.value;save()}}
+sampling();
+for(const k of["auto","shift"]){$(k).value=c[k];$(k).onchange=e=>{c[k]=k==="auto"?+e.target.value:e.target.value;save()}}
 look();addEventListener("resize",look);$("look").value=c.look;$("look").onchange=e=>{c.look=e.target.value;save();look()};
 // lancetta: molla smorzata, con un minimo di inerzia come uno strumento vero
 let want=0,np=0,nv=0,sweep=0,nt=performance.now();const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -195,16 +241,24 @@ function onPos(p){const k=p.coords,n={lat:k.latitude,lon:k.longitude,t:p.timesta
 const onErr=e=>{say(e.code===1?"Posizione negata: abilitala per questa pagina nel browser.":"In attesa del segnale GPS…");};
 async function awake(){try{wl=await navigator.wakeLock?.request("screen")}catch{}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(watch!==null||demo))awake()});
-function stop(){micOff();if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;demo=0;fix=prev=null;v=acc=0;wl?.release().catch(()=>{});wl=null;$("go").textContent="Avvia"}
+function stop(){micOff();if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;demo=0;fix=prev=null;v=acc=0;lastN=held=sureAt=0;wl?.release().catch(()=>{});wl=null;$("go").textContent="Avvia"}
 $("go").onclick=()=>{if(watch!==null||demo){stop();say("Fermo.");return}
  if(!isSecureContext||!navigator.geolocation){say("Il GPS richiede un indirizzo https. La prova simulata funziona comunque.");return}
  say("Cerco il GPS…");sweep=performance.now()+1300;$("go").textContent="Ferma";awake();micOn();
  watch=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:0,timeout:15000})};
+async function autostart(){if(!c.auto||!isSecureContext)return;try{const q=await Promise.all(["geolocation","microphone"].map(name=>navigator.permissions.query({name})));if(q.every(x=>x.state==="granted")&&watch===null&&!demo)$("go").click()}catch{}}
+autostart();
 $("demo").onclick=()=>{stop();demo=performance.now();$("go").textContent="Ferma";say("Simulazione: non sono dati reali.")};
 $("gears").onclick=e=>{const b=e.target.closest(".g");if(!b)return;const i=+b.dataset.i;lock=lock===i?null:i};
 
+let sureAt=0,lastN=0,lastNAt=0,held=0,idleN=790;
+// se marcia e giri non si riconoscono il motore non e' fermo: tiene l'ultimo valore, poi scende verso il minimo
+function keep(n,now,mv,dt){if(n>0){lastN=held=n;lastNAt=now;if(!mv&&n>600&&n<1100)idleN+=(n-idleN)*.03;return[n,false]}
+ const q=now-lastNAt;if(watch===null||!lastN||!mv&&q>10000)return[0,false]; // fermo e muto da 10 s: motore spento
+ if(q>1200)held+=(idleN-held)*(1-Math.exp(-dt/.9));return[held,true]}
 function auto(now){if(lock!==null){gear=lock;return}
- const h=heard();if(h!==null&&h<5){gear=h;lastG=now;return}
+ const h=heard();if(h!==null&&h<5){gear=h;lastG=sureAt=now;return}
+ if(sureAt&&now-sureAt<4000&&v>=1.4&&rpmOf(v,gear)>900&&rpmOf(v,gear)<c.red+300)return; // per un po' vale ancora l'ultima marcia certa
  if(v<2){gear=0;return}
  if(now-lastG<600)return;
  const down=Math.min(1500,c.up*.5);
@@ -220,10 +274,15 @@ function tick(now){requestAnimationFrame(tick);needle(now);
  else if(watch!==null&&fix)say("Segnale GPS perso.");
  if(!live&&fix&&watch!==null)v=0;
  listen(now);auto(now);
- const mv=live&&v*3.6>=5,h=heard(),free=lock===null&&an&&(!mv||h===5),ok=mv&&!free,n=ok?rpmOf(v,gear):free&&(!mv||snd<1300)?snd:0,R=x=>Math.round(x/50)*50;
- $("rpm").textContent=n?R(n):"—";$("kmh").textContent=live?Math.round(v*3.6):"—";
- $("gear").textContent=ok||lock!==null?gear+1+"ª":"—";$("mode").textContent=lock!==null?"bloccata":free?(mv?"folle o frizione":"dal suono"):h!==null?"dal suono":"stimata";
+ const mv=live&&v*3.6>=5,h=heard(),free=lock===null&&an&&(!mv||h===5),ok=mv&&!free,n0=ok?rpmOf(v,gear)*(h===gear?1+adj:1):free&&(!mv||snd<1300)?snd:0,[n,approx]=keep(n0,now,mv,dt),R=x=>Math.round(x/50)*50;
+ $("rpm").textContent=n?(approx?"≈":"")+R(n):"—";$("kmh").textContent=live?Math.round(v*3.6):"—";
+ $("gear").textContent=ok||lock!==null?gear+1+"ª":"—";$("mode").textContent=lock!==null?"bloccata":free?(mv?"folle o frizione":approx?"non sentito":"dal suono"):h!==null?"dal suono":"stimata";
  $("m").classList.toggle("over",n>=c.red);
+ // solo con la marcia certa: con quella stimata la luce non avrebbe senso
+ const th=c[c.shift],sure=th&&ok&&n&&gear<4&&(h!==null||lock!==null||demo),sg=sure?Math.max(0,Math.min(7,Math.floor((n-th*.75)/(th*.25)*7))):0,hit=sure&&n>=th;
+ const L=$("sl");L.className=(c.shift==="off"?"no ":"")+c.shift+(hit?" now":"");for(let i=0;i<7;i++)L.children[i].className=i<sg?(c.shift==="eco"||i<4?"a":"b"):"";
+ shown=[ok&&(h!==null||lock!==null)?gear+1:h===5?0:-1,n];
+ if(c.sample){const q=log?Math.floor((now-log.t0)/1000):0,t=!log?"Registrazione ferma":log.length>=4800?"Diario pieno: salvalo":`Registro ${Math.floor(q/60)}:${String(q%60).padStart(2,"0")}, marcia ${real>0?real:{0:"N","-1":"non indicata","-2":"R"}[real]}`;if($("ss").textContent!==t)$("ss").textContent=t}
  want=n;$("gd").textContent=ok||lock!==null?gear+1:free&&mv?"N":"—";
  rows.forEach((b,i)=>{const q=mv?rpmOf(v,i):0;b.children[1].style.width=Math.min(100,q/MAX*100)+"%";b.children[2].textContent=mv?(q>9000?"oltre":R(q)):"—";
   b.classList.toggle("on",(ok||lock!==null)&&i===gear);b.classList.toggle("hot",q>=c.red);b.setAttribute("aria-pressed",lock===i)});
