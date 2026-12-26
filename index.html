@@ -10,7 +10,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 main{max-width:620px;margin:auto;padding:max(12px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
 #st{min-height:24px;margin:0;color:var(--dim)}
-svg{display:block;width:100%}svg#hp{width:100px}
+svg{display:block;width:100%}
 #dial{max-width:440px;margin:auto}
 #rpm{font-size:32px;font-weight:700}.over #rpm{color:var(--red)}
 .pair{display:flex;justify-content:space-between;gap:8px;margin:4px 0 16px;font-size:17px;white-space:nowrap}.pair b{font-size:32px}
@@ -63,17 +63,15 @@ body:not(.bar) #gear{display:none!important}
 .g{border-top:1px solid var(--line)}
 body:not(.bar) .pair #rpm{font-size:46px}
 @media(orientation:landscape) and (max-height:520px){body:not(.bar) main>section:first-of-type{grid-column:1/-1;display:grid;grid-template-columns:300px 1fr;column-gap:24px;align-items:center}body:not(.bar) #sl{grid-column:1/-1}body:not(.bar) #dial{width:300px;margin:0}body:not(.bar) .pair b,body:not(.bar) .pair #rpm{font-size:64px}}
-.gauge{position:relative}
-#hp{position:absolute;z-index:2;left:0;top:0;width:100px;height:100px;pointer-events:none;opacity:0;background:#05070aee;border:1px solid #ffffff2e;border-radius:18px;box-shadow:0 8px 24px #000a}
-#hp text{font:700 13px system-ui,sans-serif;text-anchor:middle;fill:#8f989d}
+.roll{display:block;position:relative;overflow:hidden;line-height:1}#ghost{position:absolute;left:0;right:0;top:0;font-style:normal;font-weight:700;opacity:0;color:var(--gc,var(--go));font-size:clamp(60px,20vw,104px);line-height:1}
+body:not(.bar) .roll{display:none}.bar .pair #gear{color:var(--gc,var(--go))}
 </style></head><body><main id="m">
 <p id="st" role="status">Premi Avvia e consenti la posizione.</p>
-<section class="gauge">
-<svg id="hp" viewBox="0 0 100 100" aria-hidden="true"></svg>
+<section>
 <div id="sl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <svg id="dial" viewBox="0 0 400 400" aria-hidden="true"></svg>
 <svg id="bar" viewBox="0 0 400 92" aria-hidden="true"></svg>
-<div class="pair"><span><b id="rpm">—</b> giri</span><span><b id="kmh">—</b> km/h</span><span><b id="gear">—</b> <span id="mode">stimata</span></span></div>
+<div class="pair"><span><b id="rpm">—</b> giri</span><span><b id="kmh">—</b> km/h</span><span><span class="roll"><b id="gear">—</b><i id="ghost" aria-hidden="true"></i></span> <span id="mode">stimata</span></span></div>
 </section>
 <section id="smp" hidden><p><b>Marcia inserita</b> <span class="n">la tocca solo il passeggero</span></p><div id="ga"><button data-d="-1">▼ Scala</button><button data-d="1">▲ Sali</button></div><div id="gb"></div><p id="ss">Registrazione ferma</p></section>
 <div class="act" id="act"><button id="go">Avvia</button><button id="demo">Prova simulata</button><button id="rec">Registra diario</button></div>
@@ -237,17 +235,20 @@ function dial(){
   s+=`<path d="M${a} ${b}L${x} ${y}" stroke="${sp&&n>=c.red?(M||m?"#fff":K.hot):K.ink}" stroke-width="${M?5:m?3:1.4}"/>`}
  for(let k=0;k<=8;k++){const[x,y]=pt(sp?127:125,k*1000);s+=`<text x="${x}" y="${+y+13}" text-anchor="middle" fill="${k*1000>=c.red?K.hot:K.ink}" font-size="${sp?38:36}" font-weight="700" ${sp?'font-style="italic"':""}>${k}</text>`}
  s+=`<text x="200" y="146" text-anchor="middle" fill="${K.sub}" font-size="14" letter-spacing="2">GIRI × 1000</text>
- <rect x="162" y="262" width="76" height="84" rx="${sp?16:6}" fill="${K.win}" stroke="${K.sub}" stroke-opacity=".45"/><text id="gd" x="200" y="328" text-anchor="middle" fill="${K.gear}" font-size="68" font-weight="700">—</text>
+ <rect x="162" y="262" width="76" height="84" rx="${sp?16:6}" fill="${K.win}" stroke="${K.sub}" stroke-opacity=".45"/><clipPath id="gw"><rect x="162" y="262" width="76" height="84"/></clipPath><g clip-path="url(#gw)"><text id="gd" x="200" y="328" text-anchor="middle" fill="${K.gear}" font-size="68" font-weight="700">—</text><text id="gd2" x="200" y="328" text-anchor="middle" fill="${K.gear}" font-size="68" font-weight="700" opacity="0"></text></g>
  <g id="shade" opacity="${K===SKIN.ivory?.18:.4}"><path d="M196 236L199 36L201 36L204 236Z" fill="#000"/></g>
  <g id="needle"><path d="M194 240L198.5 34L201.5 34L206 240Z" fill="${K.ndl}"/><path d="M200 240L200 34L201.5 34L206 240Z" fill="${K.ndl2}"/></g>
  <circle cx="200" cy="200" r="25" fill="url(#hub)" stroke="#000" stroke-opacity=".6"/>`;
  $("dial").innerHTML=s;$("dial").style.fontFamily="";$("dial").querySelectorAll("text").forEach(t=>t.style.fontFamily=K.font);
- // barra: segmenti da 200 giri che crescono fino a 4000, zona rossa in fondo
- const N=MAX/200,w=396/N,H=i=>Math.min(1,.42+.58*i/(N/2))*58;let q="",o="",k="";
- for(let i=0;i<N;i++){const h=H(i),hot=(i+1)*200>c.red,R=`<rect x="${(2+i*w).toFixed(2)}" y="${(90-h).toFixed(1)}" width="${(w-2).toFixed(2)}" height="${h.toFixed(1)}"`;
-  q+=`${R} fill="${hot?"#5a1c1c":"#2b302d"}"/>`;o+=`${R} fill="${hot?"#ff3b3b":i*200>=c.red-1000?"#ffb01a":"#f4f1e6"}"/>`}
- for(let n=0;n<=8;n++)k+=`<text x="${Math.max(7,Math.min(393,2+n*396/8))}" y="${(84-H(Math.min(N-1,n*5))).toFixed(1)}" text-anchor="middle" font-size="19" font-weight="700" fill="${n*1000>=c.red?"#ff6a5e":"#a5aaa2"}">${n}</text>`;
- $("bar").innerHTML=`<clipPath id="bc"><rect id="bw" x="0" y="0" width="0" height="92"/></clipPath>${q}<g clip-path="url(#bc)">${o}</g>${k}`}
+ // barra: segmenti inclinati che crescono fino a 4000, zona rossa in fondo
+ const N=MAX/200,w=380/N,H=i=>Math.min(1,.45+.55*i/(N/2))*62,iv=K===SKIN.ivory;let q="",o="",k="";
+ for(let i=0;i<N;i++){const h=H(i),hot=(i+1)*200>c.red,x=8+i*w,t=sp?h*.22:0,R=`<path d="M${x.toFixed(2)} 100L${(x+t).toFixed(2)} ${(100-h).toFixed(1)}h${(w-2.4).toFixed(2)}L${(x+w-2.4).toFixed(2)} 100Z"`;
+  q+=`${R} fill="${hot?K.zone:K.ink}" opacity="${hot?.3:.13}"/>`;o+=`${R} fill="${hot?K.zone:sp&&i*200>=c.red-1000?"#ffb01a":K.ink}"/>`}
+ for(let n=0;n<=8;n++)k+=`<text x="${Math.max(14,Math.min(386,10+n*380/8+(sp?H(Math.min(N-1,n*5))*.22:0)))}" y="${(92-H(Math.min(N-1,n*5))).toFixed(1)}" text-anchor="middle" font-size="21" font-weight="700" ${sp?'font-style="italic"':""} fill="${n*1000>=c.red?K.hot:K.ink}" style='font-family:${K.font}'>${n}</text>`;
+ const panel=`<rect x="1.5" y="1.5" width="397" height="105" rx="${sp?14:8}" fill="${K.f1}" stroke="${sp?"#2c343a":"#b9bec2"}" stroke-width="${sp?1.5:3}"/>`;
+ $("bar").setAttribute("viewBox","0 0 400 108");
+ $("bar").innerHTML=`${panel}<clipPath id="bc"><rect id="bw" x="0" y="0" width="0" height="108"/></clipPath>${q}<g clip-path="url(#bc)">${o}</g>${k}`;
+ document.body.style.setProperty("--gc",sp?"#ff7a1a":"#eadfbd")}
 dial();
 function look(){const sh=innerHeight<600&&innerWidth<620,b=c.look==="bar"||c.look==="auto"&&sh;document.body.classList.toggle("bar",b);document.body.classList.toggle("short",sh)}
 let real=-1; // marcia dichiarata dal passeggero: 1-6, 0 folle, -2 retro, -1 non indicata
@@ -266,7 +267,7 @@ look();addEventListener("resize",look);$("look").value=c.look;$("look").onchange
 let want=0,np=0,nv=0,sweep=0,nt=performance.now();const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function needle(now){let dt=Math.min(.1,(now-nt)/1000);nt=now;const t=now<sweep?(sweep-now>650?MAX:0):want;
  if(calm){np=want}else for(;dt>0;dt-=.005){const h=Math.min(dt,.005);nv+=(150*(t-np)-19*nv)*h;np+=nv*h;if(np<0){np=0;nv=0}if(np>MAX){np=MAX;nv=0}}
- $("bw").setAttribute("width",np<20?0:(2+396*np/MAX).toFixed(1));
+ $("bw").setAttribute("width",np<20?0:(8+380*np/MAX+(c.skin==="sport"?7:0)).toFixed(1));
  const a=ang(np).toFixed(2);$("needle").setAttribute("transform",`rotate(${a} 200 200)`);$("shade").setAttribute("transform",`translate(4 6) rotate(${a} 200 200)`)}
 
 let watch=null,demo=0,fix=null,prev=null,acc=0,v=0,gear=0,lock=null,wl=null,lastG=0;
@@ -304,19 +305,15 @@ function auto(now){if(lock!==null){gear=lock;return}
  if(gear<4&&rpmOf(v,gear)>c.up&&rpmOf(v,gear+1)>down*1.1){gear++;lastG=now}
  else if(gear>0&&rpmOf(v,gear)<down){gear--;lastG=now}}
 const rows=[...document.querySelectorAll(".g")];
-// animazione del cambio: il pomello percorre lo schema a H, poi entra la nuova marcia
-const HP={0:[50,50],1:[22,24],2:[22,76],3:[50,24],4:[50,76],5:[78,24]};
-$("hp").innerHTML=`<path d="M22 24V76M50 24V76M78 24V50M22 50H78" fill="none" stroke="#3c454b" stroke-width="6" stroke-linecap="round"/>`+[1,2,3,4,5].map(g=>`<text x="${HP[g][0]}" y="${g%2?14:95}">${g}</text>`).join("")+`<circle id="knob" r="10" fill="#ff7a1a" stroke="#fff" stroke-width="2"/>`;
+// animazione del cambio: salendo il nuovo numero scende dall'alto, scalando sale dal basso
 let gShown=null,gNext=null,gSince=0;
-function shiftFx(from,to){if(!c.anim||calm||!$("hp").animate)return;
- const bar=document.body.classList.contains("bar"),el=bar?$("gear"):$("gd"),box=el.getBoundingClientRect(),root=$("hp").parentNode.getBoundingClientRect(),H=$("hp");
- H.style.left=box.left+box.width/2-root.left-51+"px";H.style.top=box.top+box.height/2-root.top-51+"px";
- const A=HP[from],Z=HP[to],P=[A,[A[0],50],[Z[0],50],Z],d=[0];for(let i=1;i<4;i++)d.push(d[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
- const K=$("knob");K.getAnimations().forEach(a=>a.cancel());H.getAnimations().forEach(a=>a.cancel());
- K.animate(P.map((q,i)=>({transform:`translate(${q[0]}px,${q[1]}px)`,offset:d[i]/(d[3]||1)})),{duration:420,delay:100,easing:"ease-in-out",fill:"both"});
- H.animate([{opacity:0,transform:"scale(.7)"},{opacity:1,transform:"scale(1)",offset:.13},{opacity:1,transform:"scale(1)",offset:.82},{opacity:0,transform:"scale(.9)"}],{duration:850});
- el.style.transformBox="fill-box";if(bar)el.style.display="inline-block";
- const up=to>from?1:-1;el.animate([{transform:`translateY(${up*40}%) scale(1.25)`,opacity:0},{transform:"translateY(0) scale(1)",opacity:1}],{duration:320,delay:650,easing:"cubic-bezier(.2,1.4,.4,1)",fill:"backwards"});}
+function shiftFx(from,to){if(!c.anim||calm||!$("gear").animate)return;
+ const bar=document.body.classList.contains("bar"),el=bar?$("gear"):$("gd"),old=bar?$("ghost"):$("gd2");
+ const up=to>from?1:-1,d=bar?el.parentNode.getBoundingClientRect().height+"px":"84px",o={duration:320,easing:"cubic-bezier(.25,.8,.3,1)"};
+ old.textContent=from?(bar?from+"ª":from):"N";
+ el.getAnimations().forEach(a=>a.cancel());old.getAnimations().forEach(a=>a.cancel());
+ el.animate([{transform:`translateY(calc(${-up} * ${d}))`},{transform:"translateY(0)"}],o);
+ old.animate([{transform:"translateY(0)",opacity:1},{transform:`translateY(calc(${up} * ${d}))`,opacity:1}],o)}
 // parte solo se la nuova marcia resta ferma per un attimo, così non sfarfalla
 function watchGear(g,now){if(g===null){gNext=null;return}
  if(g!==gNext){gNext=g;gSince=now}
@@ -342,6 +339,8 @@ function tick(now){requestAnimationFrame(tick);needle(now);document.body.classLi
  if(c.sample){const q=log?Math.floor((now-log.t0)/1000):0,t=!log?"Registrazione ferma":log.length>=4800?"Diario pieno: salvalo":`Registro ${Math.floor(q/60)}:${String(q%60).padStart(2,"0")}, marcia ${real>0?real:{0:"N","-1":"non indicata","-2":"R"}[real]}`;if($("ss").textContent!==t)$("ss").textContent=t}
  watchGear(ok||lock!==null?gear+1:neu?0:null,now);
  want=n;$("gd").textContent=ok||lock!==null?gear+1:neu?"N":"—";
+ // il numero nuovo compare solo insieme allo scorrimento, non un attimo prima
+ if((ok||lock!==null||neu)&&gShown!==null){$("gear").textContent=gShown?gShown+"ª":"N";$("gd").textContent=gShown||"N"}
  rows.forEach((b,i)=>{const q=mv?rpmOf(v,i):0;b.children[1].style.width=Math.min(100,q/MAX*100)+"%";b.children[2].textContent=mv?(q>9000?"oltre":R(q)):"—";
   b.classList.toggle("on",(ok||lock!==null)&&i===gear);b.classList.toggle("hot",q>=c.red);b.setAttribute("aria-pressed",lock===i)});
 }
