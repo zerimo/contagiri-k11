@@ -10,9 +10,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 main{max-width:620px;margin:auto;padding:max(12px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
 #st{min-height:24px;margin:0;color:var(--dim)}
-svg{display:block;width:100%}
+svg{display:block;width:100%}svg#hp{width:100px}
 #dial{max-width:440px;margin:auto}
-#dial text{font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif}
 #rpm{font-size:32px;font-weight:700}.over #rpm{color:var(--red)}
 .pair{display:flex;justify-content:space-between;gap:8px;margin:4px 0 16px;font-size:17px;white-space:nowrap}.pair b{font-size:32px}
 .g{display:grid;grid-template-columns:44px 1fr 72px;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 10px;border:0;border-top:1px solid var(--line);background:none;color:var(--dim);font:inherit;font-size:22px;text-align:left}
@@ -45,26 +44,52 @@ label{display:grid;grid-template-columns:1fr 130px;gap:12px;align-items:center;m
 label.w{grid-template-columns:1fr}
 input,select{width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--dim);border-radius:6px;background:#1d221f;color:var(--ink);font:inherit}
 .n{color:var(--dim);font-size:14px}
-@media(orientation:landscape) and (max-height:520px){main{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}#st,details,#ear,#smp{grid-column:1/-1}.act{grid-column:1/-1}#dial{max-height:290px}.pair{font-size:15px}.g{min-height:44px}}
+@media(orientation:landscape) and (max-height:520px){#more{grid-column:1/-1}main{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}#st,details,#ear,#smp{grid-column:1/-1}.act{grid-column:1/-1}#dial{max-height:290px}.pair{font-size:15px}.g{min-height:44px}}
+
+/* grafica nuova: in marcia si vede solo lo strumento */
+body{background:radial-gradient(120% 70% at 50% 0,#1c2125 0,var(--bg) 70%) fixed var(--bg)}
+#st{font-size:13px;text-align:center;letter-spacing:.02em}
+#sl{justify-content:center;gap:10px;margin:8px 0}#sl i{flex:0 0 26px;height:10px;border-radius:5px;background:#252a2d}
+#sl i.a{box-shadow:0 0 10px #3fd06a99}#sl i.b{box-shadow:0 0 10px #ffb01a99}#sl.now i{box-shadow:0 0 12px #ff3b3bcc}#sl.eco.now i{box-shadow:0 0 12px #3fd06acc}
+#dial{max-width:480px;filter:drop-shadow(0 14px 18px #0009)}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;margin:10px 0 14px;font-size:13px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
+.pair>span{display:block}.pair b{display:block;color:var(--ink);font-size:46px;line-height:1.05;letter-spacing:0;text-transform:none}
+.pair>span:nth-child(2){order:3;text-align:right}.pair>span:nth-child(3){order:2;text-align:center;font-size:11px;padding-bottom:4px}
+body:not(.bar) #gear{display:none!important}
+.act{margin:6px 0 10px}.act button{border-radius:28px;border-color:#444b50}#demo,#rec{border:1px solid #444b50}
+.act #rec{flex:1;width:auto;min-height:56px;margin:0;border-radius:28px;font-weight:600}.act #rec.on{border-color:#e02a2a}
+.running #demo{display:none}body:not(.running) .act #rec{display:none}
+.bar #ear{order:3}#more{border-top:1px solid var(--line)}.bar #more{order:2}.bar details#set{order:4}
+.g{border-top:1px solid var(--line)}
+body:not(.bar) .pair #rpm{font-size:46px}
+@media(orientation:landscape) and (max-height:520px){body:not(.bar) main>section:first-of-type{grid-column:1/-1;display:grid;grid-template-columns:300px 1fr;column-gap:24px;align-items:center}body:not(.bar) #sl{grid-column:1/-1}body:not(.bar) #dial{width:300px;margin:0}body:not(.bar) .pair b,body:not(.bar) .pair #rpm{font-size:64px}}
+.gauge{position:relative}
+#hp{position:absolute;z-index:2;left:0;top:0;width:100px;height:100px;pointer-events:none;opacity:0;background:#05070aee;border:1px solid #ffffff2e;border-radius:18px;box-shadow:0 8px 24px #000a}
+#hp text{font:700 13px system-ui,sans-serif;text-anchor:middle;fill:#8f989d}
 </style></head><body><main id="m">
 <p id="st" role="status">Premi Avvia e consenti la posizione.</p>
-<section>
+<section class="gauge">
+<svg id="hp" viewBox="0 0 100 100" aria-hidden="true"></svg>
 <div id="sl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <svg id="dial" viewBox="0 0 400 400" aria-hidden="true"></svg>
 <svg id="bar" viewBox="0 0 400 92" aria-hidden="true"></svg>
 <div class="pair"><span><b id="rpm">—</b> giri</span><span><b id="kmh">—</b> km/h</span><span><b id="gear">—</b> <span id="mode">stimata</span></span></div>
 </section>
 <section id="smp" hidden><p><b>Marcia inserita</b> <span class="n">la tocca solo il passeggero</span></p><div id="ga"><button data-d="-1">▼ Scala</button><button data-d="1">▲ Sali</button></div><div id="gb"></div><p id="ss">Registrazione ferma</p></section>
+<div class="act" id="act"><button id="go">Avvia</button><button id="demo">Prova simulata</button><button id="rec">Registra diario</button></div>
+<details id="more"><summary>Marce e microfono</summary>
 <section id="gears"></section>
-<div class="act"><button id="go">Avvia</button><button id="demo">Prova simulata</button></div>
 <section id="ear"><p><b id="hear">Microfono spento</b></p><canvas id="sp" role="img" aria-label="Spettro del suono con le frequenze attese per ogni marcia"></canvas>
 <p class="n" id="hint">Le linee numerate sono le frequenze attese per ogni marcia. Quella giusta cade su un picco.</p>
-<button id="rec">Registra diario di prova</button></section>
-<details><summary>Regolazioni</summary>
+</section>
+</details>
+<details id="set"><summary>Regolazioni</summary>
+<label class="w">Stile dello strumento<select id="skin"><option value="sport">Sportivo</option><option value="classic">Classico nero</option><option value="ivory">Classico avorio</option></select></label>
 <label class="w">Quadrante<select id="look"><option value="auto">Automatico: barra a schermo diviso</option><option value="dial">Sempre lancetta</option><option value="bar">Sempre barra</option></select></label>
 <label class="w">Modalità campione (marcia inserita)<select id="sample"><option value="0">Spenta</option><option value="1">Accesa: pulsanti per il passeggero</option></select></label>
 <label class="w smpf">Auto del campione<input id="car" type="text" maxlength="30" autocomplete="off"></label>
 <label class="w smpf">Condizioni, ad esempio pioggia<input id="cond" type="text" maxlength="40" autocomplete="off"></label>
+<label class="w">Animazione del cambio marcia<select id="anim"><option value="1">Accesa</option><option value="0">Spenta</option></select></label>
 <label class="w">Quota nel diario<select id="alt"><option value="1">Sì, senza il percorso</option><option value="0">No</option></select></label>
 <label class="w">Avvio<select id="auto"><option value="1">Automatico all’apertura</option><option value="0">Solo con il pulsante</option></select></label>
 <label class="w">Luce di cambiata<select id="shift"><option value="eco">Consumi</option><option value="sport">Sportiva</option><option value="off">Spenta</option></select></label>
@@ -89,7 +114,7 @@ const B=[
  ["1.0 dal 1998 al 2000",[3.062,1.826,1.207,.927,.756],4.471],
  ["1.0 dal 2000 (verificato con i diari)",[3.333,1.782,1.207,.902,.756],4.471],
  ["1.3",[3.333,1.955,1.286,.927,.756],3.895]];
-let c={ver:2,box:2,r:[...B[2][1]],fin:B[2][2],tw:165,ta:60,tr:14,look:"auto",sample:0,alt:1,car:"Micra K11",cond:"",auto:1,shift:"eco",eco:2500,sport:5500,cor:0,up:3000,red:6000};
+let c={ver:2,box:2,r:[...B[2][1]],fin:B[2][2],tw:165,ta:60,tr:14,look:"auto",skin:"sport",anim:1,sample:0,alt:1,car:"Micra K11",cond:"",auto:1,shift:"eco",eco:2500,sport:5500,cor:0,up:3000,red:6000};
 try{const o=JSON.parse(localStorage.k11||"{}");if(o.ver===2)Object.assign(c,o);else for(const k of["up","red","look"])if(k in o)c[k]=o[k]}catch{} // le vecchie misure di cambio e gomme non valgono più
 const save=()=>{try{localStorage.k11=JSON.stringify(c)}catch{}};
 const num=["fin","tw","ta","tr","cor","up","red","eco","sport"];
@@ -187,7 +212,7 @@ function paint(ok){const k=$("sp"),d=devicePixelRatio||1,w=k.clientWidth,h=k.cli
 $("rec").onclick=()=>{if(!log){if(!an){$("hear").textContent="Premi prima Avvia e consenti il microfono";$("st").textContent="Premi prima Avvia e consenti il microfono";return}log=[];log.t0=log.at=performance.now();log.hz=hz;log.hi=!!c.sample;log.alt=!!c.alt;log.start=new Date();$("rec").textContent="Ferma e salva il diario";$("rec").classList.add("on");return}
  const head=["s","kmh","p1","p2","p3","p4","p5","pfolle","giri_suono","marcia_vera","marcia_app","giri_app","acc","ora",...(log.alt?["quota"]:[]),...Array.from({length:Math.ceil(NB/log.hz)},(_,i)=>"hz"+(i*log.hz).toFixed(1)),...(log.hi?Array.from({length:hiN(log.hz)},(_,k)=>"alto"+((Math.ceil(NB/log.hz)+k*4+1.5)*log.hz).toFixed(0)):[])].join(",");
  const cfg="# inizio "+day(log.start)+" "+clock(log.start)+" | rapporti "+c.r.join(" ")+" finale "+c.fin+" gomme "+[c.tw,c.ta,c.tr].join("/")+" correzione "+c.cor+(c.sample?" | auto "+c.car.replace(/[,\n]/g," ")+" | condizioni "+c.cond.replace(/[,\n]/g," "):"");
- const a=document.createElement("a"),u=URL.createObjectURL(new Blob([[cfg,head,...log].join("\n")],{type:"text/csv"}));a.href=u;a.download=c.sample?fileName():`diario-k11_${day(log.start)}_${clock(log.start).slice(0,5).replace(":","")}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);log=null;$("rec").classList.remove("on");$("rec").textContent="Registra diario di prova"};
+ const a=document.createElement("a"),u=URL.createObjectURL(new Blob([[cfg,head,...log].join("\n")],{type:"text/csv"}));a.href=u;a.download=c.sample?fileName():`diario-k11_${day(log.start)}_${clock(log.start).slice(0,5).replace(":","")}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);log=null;$("rec").classList.remove("on");$("rec").textContent="Registra diario"};
 
 // circonferenza di rotolamento: circa 3% meno di quella geometrica
 const circ=()=>Math.PI*(c.tr*25.4+2*c.tw*c.ta/100)/1000*.97;
@@ -196,21 +221,27 @@ const rpmOf=(v,i)=>v/circ()*60*c.r[i]*c.fin*(1+c.cor/100); // v in m/s
 const MAX=8000,ang=n=>-135+270*Math.max(0,Math.min(n,MAX))/MAX; // gradi, 0 = in alto
 const pt=(r,n)=>{const a=ang(n)*Math.PI/180;return[(200+r*Math.sin(a)).toFixed(2),(200-r*Math.cos(a)).toFixed(2)]};
 const arc=(r,a,b)=>`M${pt(r,a)}A${r} ${r} 0 ${ang(b)-ang(a)>180?1:0} 1 ${pt(r,b)}`;
+const SKIN={
+ sport:{f0:"#262b30",f1:"#07090a",ink:"#f6f7f4",sub:"#8f989d",hot:"#ff5a4e",zone:"#e8322b",ndl:"#ff7a1a",ndl2:"#d65300",rim:["#6d757b","#14181a","#4a5156"],gear:"#ff7a1a",win:"#030405",font:'"Roboto Condensed","Arial Narrow",system-ui,sans-serif'},
+ classic:{f0:"#1b1a17",f1:"#0b0a09",ink:"#eadfbd",sub:"#a89c7c",hot:"#e2573f",zone:"#a93222",ndl:"#f1e7c8",ndl2:"#bfb08a",rim:["#f4f5f5","#6b7075","#d5d8da"],gear:"#eadfbd",win:"#000",font:'Georgia,"Noto Serif",serif'},
+ ivory:{f0:"#f6efda",f1:"#ddd0aa",ink:"#1f1a12",sub:"#6b604a",hot:"#a62a1c",zone:"#b23322",ndl:"#1c1a18",ndl2:"#000",rim:["#f4f5f5","#6b7075","#d5d8da"],gear:"#f1e7c8",win:"#1f1a12",font:'Georgia,"Noto Serif",serif'}};
 function dial(){
- let s=`<defs><radialGradient id="face" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#25282a"/><stop offset="1" stop-color="#0b0c0c"/></radialGradient>
- <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b908c"/><stop offset=".5" stop-color="#2d312f"/><stop offset="1" stop-color="#5a5f5b"/></linearGradient>
- <radialGradient id="hub" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#4a4e4b"/><stop offset="1" stop-color="#0e0f0f"/></radialGradient></defs>
- <circle cx="200" cy="200" r="194" fill="none" stroke="url(#rim)" stroke-width="9"/><circle cx="200" cy="200" r="190" fill="url(#face)"/>`;
- if(c.red<MAX)s+=`<path d="${arc(171,c.red,MAX)}" fill="none" stroke="#e02a2a" stroke-width="12"/>`;
- for(let n=0;n<=MAX;n+=100){const M=n%1000===0,m=n%500===0;if(!M&&!m&&n%100)continue;const[a,b]=pt(178,n),[x,y]=pt(M?152:m?160:169,n);
-  s+=`<path d="M${a} ${b}L${x} ${y}" stroke="${n>=c.red&&(M||m)?"#ff6a5e":"#f4f1e6"}" stroke-width="${M?5:m?3:1.3}"/>`}
- for(let k=0;k<=8;k++){const[x,y]=pt(126,k*1000);s+=`<text x="${x}" y="${+y+12}" text-anchor="middle" fill="${k*1000>=c.red?"#ff6a5e":"#f4f1e6"}" font-size="36" font-weight="700">${k}</text>`}
- s+=`<text x="200" y="272" text-anchor="middle" fill="#a5aaa2" font-size="15">x1000 giri/min</text>
- <rect x="166" y="288" width="68" height="46" rx="5" fill="#050606" stroke="#3a3f3c"/><text id="gd" x="200" y="322" text-anchor="middle" fill="#ff7a1a" font-size="32" font-weight="700">—</text>
- <g id="shade" opacity=".45"><path d="M196 238L198.500 40L201.500 40L204 238Z" fill="#000"/></g>
- <g id="needle"><path d="M194 242L198.300 38L201.700 38L206 242Z" fill="#ff5a14"/><path d="M200 242L200 38L201.700 38L206 242Z" fill="#c93f08"/></g>
- <circle cx="200" cy="200" r="27" fill="url(#hub)" stroke="#000"/>`;
- $("dial").innerHTML=s;
+ const K=SKIN[c.skin]||SKIN.sport,sp=K===SKIN.sport;
+ let s=`<defs><radialGradient id="face" cx=".5" cy=".4" r=".62"><stop offset="0" stop-color="${K.f0}"/><stop offset="1" stop-color="${K.f1}"/></radialGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${K.rim[0]}"/><stop offset=".5" stop-color="${K.rim[1]}"/><stop offset="1" stop-color="${K.rim[2]}"/></linearGradient>
+ <radialGradient id="hub" cx=".4" cy=".32" r=".75"><stop offset="0" stop-color="${sp?"#59636a":"#ffffff"}"/><stop offset="1" stop-color="${sp?"#0b0e10":"#5d6266"}"/></radialGradient></defs>
+ <circle cx="200" cy="200" r="${sp?195:191}" fill="none" stroke="url(#rim)" stroke-width="${sp?8:16}"/><circle cx="200" cy="200" r="${sp?191:183}" fill="url(#face)"/>`;
+ if(!sp)s+=`<circle cx="200" cy="200" r="183" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><path d="${arc(172,0,MAX)}" fill="none" stroke="${K.ink}" stroke-width="1.2"/>`;
+ if(c.red<MAX)s+=sp?`<path d="${arc(172,c.red,MAX)}" fill="none" stroke="${K.zone}" stroke-width="13"/>`:`<path d="${arc(167,c.red,MAX)}" fill="none" stroke="${K.zone}" stroke-width="10"/>`;
+ for(let n=0;n<=MAX;n+=sp?100:200){const M=n%1000===0,m=n%500===0&&sp;const[a,b]=pt(sp?179:172,n),[x,y]=pt(M?(sp?154:150):m?162:sp?170:163,n);
+  s+=`<path d="M${a} ${b}L${x} ${y}" stroke="${sp&&n>=c.red?(M||m?"#fff":K.hot):K.ink}" stroke-width="${M?5:m?3:1.4}"/>`}
+ for(let k=0;k<=8;k++){const[x,y]=pt(sp?127:125,k*1000);s+=`<text x="${x}" y="${+y+13}" text-anchor="middle" fill="${k*1000>=c.red?K.hot:K.ink}" font-size="${sp?38:36}" font-weight="700" ${sp?'font-style="italic"':""}>${k}</text>`}
+ s+=`<text x="200" y="146" text-anchor="middle" fill="${K.sub}" font-size="14" letter-spacing="2">GIRI × 1000</text>
+ <rect x="162" y="262" width="76" height="84" rx="${sp?16:6}" fill="${K.win}" stroke="${K.sub}" stroke-opacity=".45"/><text id="gd" x="200" y="328" text-anchor="middle" fill="${K.gear}" font-size="68" font-weight="700">—</text>
+ <g id="shade" opacity="${K===SKIN.ivory?.18:.4}"><path d="M196 236L199 36L201 36L204 236Z" fill="#000"/></g>
+ <g id="needle"><path d="M194 240L198.5 34L201.5 34L206 240Z" fill="${K.ndl}"/><path d="M200 240L200 34L201.5 34L206 240Z" fill="${K.ndl2}"/></g>
+ <circle cx="200" cy="200" r="25" fill="url(#hub)" stroke="#000" stroke-opacity=".6"/>`;
+ $("dial").innerHTML=s;$("dial").style.fontFamily="";$("dial").querySelectorAll("text").forEach(t=>t.style.fontFamily=K.font);
  // barra: segmenti da 200 giri che crescono fino a 4000, zona rossa in fondo
  const N=MAX/200,w=396/N,H=i=>Math.min(1,.42+.58*i/(N/2))*58;let q="",o="",k="";
  for(let i=0;i<N;i++){const h=H(i),hot=(i+1)*200>c.red,R=`<rect x="${(2+i*w).toFixed(2)}" y="${(90-h).toFixed(1)}" width="${(w-2).toFixed(2)}" height="${h.toFixed(1)}"`;
@@ -224,11 +255,12 @@ $("gb").innerHTML=[1,2,3,4,5,6,0,-2,-1].map(g=>`<button data-g="${g}" aria-press
 $("gb").onclick=e=>{const b=e.target.closest("button");if(!b)return;real=+b.dataset.g;for(const x of $("gb").children)x.setAttribute("aria-pressed",x===b)};
 // frecce: N, 1, 2 … 6. Da "?" si parte dalla 1ª salendo e dalla folle scalando
 $("ga").onclick=e=>{const b=e.target.closest("button");if(!b)return;const g=Math.max(0,Math.min(6,Math.max(0,real)+ +b.dataset.d));$("gb").querySelector(`[data-g="${g}"]`).click()};
-function sampling(){const on=!!c.sample;document.body.classList.toggle("smp",on);$("smp").hidden=!on;document.querySelectorAll(".smpf").forEach(x=>x.hidden=!on);(on?$("smp"):$("ear")).append($("rec"))}
+function sampling(){const on=!!c.sample;document.body.classList.toggle("smp",on);$("smp").hidden=!on;document.querySelectorAll(".smpf").forEach(x=>x.hidden=!on);(on?$("smp"):$("act")).append($("rec"))}
 $("sample").value=c.sample;$("sample").onchange=e=>{c.sample=+e.target.value;if(!c.sample)$("gb").lastChild.click();save();sampling()};
 for(const k of["car","cond"]){$(k).value=c[k];$(k).oninput=e=>{c[k]=e.target.value;save()}}
 sampling();
-for(const k of["auto","shift","alt"]){$(k).value=c[k];$(k).onchange=e=>{c[k]=k!=="shift"?+e.target.value:e.target.value;save()}}
+for(const k of["auto","shift","alt","anim"]){$(k).value=c[k];$(k).onchange=e=>{c[k]=k!=="shift"?+e.target.value:e.target.value;save()}}
+$("skin").value=c.skin;$("skin").onchange=e=>{c.skin=e.target.value;save();dial()};
 look();addEventListener("resize",look);$("look").value=c.look;$("look").onchange=e=>{c.look=e.target.value;save();look()};
 // lancetta: molla smorzata, con un minimo di inerzia come uno strumento vero
 let want=0,np=0,nv=0,sweep=0,nt=performance.now();const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -248,7 +280,7 @@ function onPos(p){const k=p.coords;quota=Number.isFinite(k.altitude)?k.altitude:
 const onErr=e=>{say(e.code===1?"Posizione negata: abilitala per questa pagina nel browser.":"In attesa del segnale GPS…");};
 async function awake(){try{wl=await navigator.wakeLock?.request("screen")}catch{}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(watch!==null||demo))awake()});
-function stop(){micOff();if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;demo=0;fix=prev=null;v=acc=0;lastN=held=sureAt=0;wl?.release().catch(()=>{});wl=null;$("go").textContent="Avvia"}
+function stop(){gShown=gNext=null;micOff();if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;demo=0;fix=prev=null;v=acc=0;lastN=held=sureAt=0;wl?.release().catch(()=>{});wl=null;$("go").textContent="Avvia"}
 $("go").onclick=()=>{if(watch!==null||demo){stop();say("Fermo.");return}
  if(!isSecureContext||!navigator.geolocation){say("Il GPS richiede un indirizzo https. La prova simulata funziona comunque.");return}
  say("Cerco il GPS…");sweep=performance.now()+1300;$("go").textContent="Ferma";awake();micOn();
@@ -272,8 +304,25 @@ function auto(now){if(lock!==null){gear=lock;return}
  if(gear<4&&rpmOf(v,gear)>c.up&&rpmOf(v,gear+1)>down*1.1){gear++;lastG=now}
  else if(gear>0&&rpmOf(v,gear)<down){gear--;lastG=now}}
 const rows=[...document.querySelectorAll(".g")];
+// animazione del cambio: il pomello percorre lo schema a H, poi entra la nuova marcia
+const HP={0:[50,50],1:[22,24],2:[22,76],3:[50,24],4:[50,76],5:[78,24]};
+$("hp").innerHTML=`<path d="M22 24V76M50 24V76M78 24V50M22 50H78" fill="none" stroke="#3c454b" stroke-width="6" stroke-linecap="round"/>`+[1,2,3,4,5].map(g=>`<text x="${HP[g][0]}" y="${g%2?14:95}">${g}</text>`).join("")+`<circle id="knob" r="10" fill="#ff7a1a" stroke="#fff" stroke-width="2"/>`;
+let gShown=null,gNext=null,gSince=0;
+function shiftFx(from,to){if(!c.anim||calm||!$("hp").animate)return;
+ const bar=document.body.classList.contains("bar"),el=bar?$("gear"):$("gd"),box=el.getBoundingClientRect(),root=$("hp").parentNode.getBoundingClientRect(),H=$("hp");
+ H.style.left=box.left+box.width/2-root.left-51+"px";H.style.top=box.top+box.height/2-root.top-51+"px";
+ const A=HP[from],Z=HP[to],P=[A,[A[0],50],[Z[0],50],Z],d=[0];for(let i=1;i<4;i++)d.push(d[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+ const K=$("knob");K.getAnimations().forEach(a=>a.cancel());H.getAnimations().forEach(a=>a.cancel());
+ K.animate(P.map((q,i)=>({transform:`translate(${q[0]}px,${q[1]}px)`,offset:d[i]/(d[3]||1)})),{duration:420,delay:100,easing:"ease-in-out",fill:"both"});
+ H.animate([{opacity:0,transform:"scale(.7)"},{opacity:1,transform:"scale(1)",offset:.13},{opacity:1,transform:"scale(1)",offset:.82},{opacity:0,transform:"scale(.9)"}],{duration:850});
+ el.style.transformBox="fill-box";if(bar)el.style.display="inline-block";
+ const up=to>from?1:-1;el.animate([{transform:`translateY(${up*40}%) scale(1.25)`,opacity:0},{transform:"translateY(0) scale(1)",opacity:1}],{duration:320,delay:650,easing:"cubic-bezier(.2,1.4,.4,1)",fill:"backwards"});}
+// parte solo se la nuova marcia resta ferma per un attimo, così non sfarfalla
+function watchGear(g,now){if(g===null){gNext=null;return}
+ if(g!==gNext){gNext=g;gSince=now}
+ if(g!==gShown&&now-gSince>=250){if(gShown!==null)shiftFx(gShown,g);gShown=g}}
 let last=performance.now(),drawn=0;
-function tick(now){requestAnimationFrame(tick);needle(now);
+function tick(now){requestAnimationFrame(tick);needle(now);document.body.classList.toggle("running",watch!==null||!!demo);
  if(now-drawn<60)return;drawn=now;const dt=Math.min(.5,(now-last)/1000);last=now;
  if(demo){const t=(now-demo)/1000%50;const s=t<30?31*(1-Math.exp(-t/14)):Math.max(0,27.3-(t-30)*1.5);if(!fix||now-fix.at>=1000)onSpeed(s,now)}
  const age=fix?(now-fix.at)/1000:99,live=age<4;
@@ -291,6 +340,7 @@ function tick(now){requestAnimationFrame(tick);needle(now);
  const L=$("sl");L.className=(c.shift==="off"?"no ":"")+c.shift+(hit?" now":"");for(let i=0;i<7;i++)L.children[i].className=i<sg?(c.shift==="eco"||i<4?"a":"b"):"";
  shown=[ok&&(h!==null||lock!==null)?gear+1:h===5?0:-1,n];
  if(c.sample){const q=log?Math.floor((now-log.t0)/1000):0,t=!log?"Registrazione ferma":log.length>=4800?"Diario pieno: salvalo":`Registro ${Math.floor(q/60)}:${String(q%60).padStart(2,"0")}, marcia ${real>0?real:{0:"N","-1":"non indicata","-2":"R"}[real]}`;if($("ss").textContent!==t)$("ss").textContent=t}
+ watchGear(ok||lock!==null?gear+1:neu?0:null,now);
  want=n;$("gd").textContent=ok||lock!==null?gear+1:neu?"N":"—";
  rows.forEach((b,i)=>{const q=mv?rpmOf(v,i):0;b.children[1].style.width=Math.min(100,q/MAX*100)+"%";b.children[2].textContent=mv?(q>9000?"oltre":R(q)):"—";
   b.classList.toggle("on",(ok||lock!==null)&&i===gear);b.classList.toggle("hot",q>=c.red);b.setAttribute("aria-pressed",lock===i)});
