@@ -83,7 +83,7 @@ body.neon{--gc:#ffe600!important;--ink:#eafcff;--dim:#c58cff;--go:#ff2bd6;--line
 .neon:not(.short) main{display:flex}.neon:not(.short) #bar{margin-top:8px}
 .neon.bar:not(.short) .pair{margin:26px 0 30px}.neon.bar:not(.short) .pair b,.neon.bar:not(.short) .pair #rpm{font-size:clamp(44px,14vw,84px)}.neon.bar:not(.short) .pair #gear,.neon:not(.short) #ghost{font-size:clamp(90px,34vw,180px)}
 .neon .act #rec.on{background:#e02a2a;border-color:#ff5a5a;color:#fff}
-#obdb,#calr{min-height:48px;border-radius:24px;border:1px solid #444b50;background:none;color:var(--ink);font:inherit}#calr{padding:0 20px;margin-bottom:10px}#obdb.on{border-color:#3fd06a}.neon #obdb{border:2px solid #00f0ff;border-radius:8px;color:#00f0ff}
+#obdb,#calr,#oble{min-height:48px;border-radius:24px;border:1px solid #444b50;background:none;color:var(--ink);font:inherit}#calr,#oble{padding:0 20px;margin-bottom:10px}#obdb.on{border-color:#3fd06a}.neon #obdb{border:2px solid #00f0ff;border-radius:8px;color:#00f0ff}
 </style></head><body><main id="m">
 <p id="st" role="status">Premi Avvia e consenti la posizione.</p>
 <section>
@@ -98,7 +98,7 @@ body.neon{--gc:#ffe600!important;--ink:#eafcff;--dim:#c58cff;--go:#ff2bd6;--line
 <p id="obds" style="white-space:pre-line;overflow-wrap:anywhere;text-align:center;font-size:13px;color:var(--dim);margin:0 0 10px"></p>
 <details id="cal"><summary>Taratura con OBD</summary>
 <p id="calt" style="font-size:14px;white-space:pre-line"></p>
-<button id="calr">Azzera la taratura</button></details>
+<button id="calr">Azzera la taratura</button> <button id="oble">Collega con Bluetooth LE</button><p style="font-size:12px;color:var(--dim)">Versione OBD 3</p></details>
 <details id="more"><summary>Marce e microfono</summary>
 <section id="gears"></section>
 <section id="ear"><p><b id="hear">Microfono spento</b></p><canvas id="sp" role="img" aria-label="Spettro del suono con le frequenze attese per ogni marcia"></canvas>
@@ -304,11 +304,21 @@ const obdSay=t=>{if($("obds").textContent!==t)$("obds").textContent=t};
 const obdFresh=now=>od.at&&now-od.at<1500;
 function obdCmd(t,ms=3000){return new Promise((ok,ko)=>{obdBuf="";const tm=setTimeout(()=>{obdDone=null;ko(new Error("nessuna risposta"))},ms);
  obdDone=r=>{clearTimeout(tm);obdDone=null;ok(r)};const b=new TextEncoder().encode(t+"\r");
- Promise.resolve().then(()=>obdNoResp?obdTx.writeValueWithoutResponse(b):obdTx.writeValueWithResponse?obdTx.writeValueWithResponse(b):obdTx.writeValue(b)).catch(e=>{clearTimeout(tm);obdDone=null;ko(e)})})}
+ Promise.resolve().then(()=>obdSer?obdSer.w.write(b):obdNoResp?obdTx.writeValueWithoutResponse(b):obdTx.writeValueWithResponse?obdTx.writeValueWithResponse(b):obdTx.writeValue(b)).catch(e=>{clearTimeout(tm);obdDone=null;ko(e)})})}
 const obdHear=e=>{obdBuf+=new TextDecoder().decode(e.target.value);if(obdBuf.includes(">"))obdDone?.(obdBuf.replace(/[\s>\0]/g,""))};
 // il lettore può esporre più canali: si provano tutti finché uno risponde a un comando
 let obdNoResp=false,obdInfo="";
-async function obdOpen(){const g=await obdDev.gatt.connect(),pairs=[],seen=[],short=u=>String(u||"?").replace(/^0000|-0000-1000-8000-00805f9b34fb$/g,"").slice(0,8);
+// Bluetooth classico (porta seriale): è la via che il Veepeak prevede per Android
+let obdPort=null,obdSer=null,obdClosing=null;
+const limit=(pr,ms,t)=>{let k;return Promise.race([pr,new Promise((_,ko)=>k=setTimeout(()=>ko(new Error(t)),ms))]).finally(()=>clearTimeout(k))};
+async function serOpen(){const port=obdPort,id=obdRun;await obdClosing;await limit(port.open({baudRate:38400}),20000,"il lettore non risponde");
+ const S={port,r:port.readable.getReader(),w:port.writable.getWriter()};
+ if(id!==obdRun){await serShut(S);throw new Error("annullato")}
+ obdSer=S;
+ S.pump=(async()=>{const d=new TextDecoder();try{for(;;){const{value,done}=await S.r.read();if(done)break;obdBuf+=d.decode(value,{stream:true});if(obdBuf.includes(">"))obdDone?.(obdBuf.replace(/[\s>\0]/g,""))}}catch{}})()}
+async function serShut(S){try{await S.r.cancel()}catch{}try{S.r.releaseLock()}catch{}try{await S.w.abort()}catch{}try{S.w.releaseLock()}catch{}try{await S.port.close()}catch{}}
+function obdShut(){const S=obdSer;obdSer=null;if(S)obdClosing=limit(serShut(S),4000,"").catch(()=>{});try{obdDev?.gatt.disconnect()}catch{}return obdClosing}
+async function bleOpen(){const g=await obdDev.gatt.connect(),pairs=[],seen=[],short=u=>String(u||"?").replace(/^0000|-0000-1000-8000-00805f9b34fb$/g,"").slice(0,8);
  for(const sv of await g.getPrimaryServices()){let L=[];try{L=await sv.getCharacteristics()}catch(e){seen.push(short(sv.uuid)+": "+e.message);continue}
   seen.push(short(sv.uuid)+" ["+L.map(x=>short(x.uuid)+" "+["read","write","writeWithoutResponse","notify","indicate"].filter(k=>x.properties[k]).map(k=>k==="writeWithoutResponse"?"wnr":k).join("/")).join(", ")+"]");
   const N=L.filter(x=>x.properties.notify||x.properties.indicate),W=L.filter(x=>x.properties.write||x.properties.writeWithoutResponse);
@@ -317,17 +327,23 @@ async function obdOpen(){const g=await obdDev.gatt.connect(),pairs=[],seen=[],sh
  for(const[n,w,nr]of pairs){try{n.removeEventListener?.("characteristicvaluechanged",obdHear);n.addEventListener("characteristicvaluechanged",obdHear);await n.startNotifications();obdTx=w;obdNoResp=nr;await obdCmd("ATI",2500);obdInfo="";return}
   catch(e){why=e.message;n.removeEventListener?.("characteristicvaluechanged",obdHear);if(!g.connected&&g.connected!==undefined)break}}
  obdInfo=seen.join(" · ");throw new Error("lettore non riconosciuto ("+why+")")}
+const obdOpen=()=>obdPort?serOpen():bleOpen();
 async function obdLoop(){const id=++obdRun,wait=t=>new Promise(r=>setTimeout(r,t));
- while(id===obdRun&&obdDev){try{
-  obdSay("Collego il lettore…");await obdOpen();$("obdb").textContent="Scollega OBD";
+ while(id===obdRun&&(obdDev||obdPort)){$("obdb").textContent="Scollega OBD";try{
+  obdSay("Collego il lettore…");await obdOpen();if(id!==obdRun)return;
   for(const t of["ATZ","ATE0","ATL0","ATS0","ATH0","ATSP0"])await obdCmd(t,5000);
   obdSay("Cerco la centralina…");const r=await obdCmd("0100",15000);if(!r.includes("4100"))throw new Error("la centralina non risponde (quadro acceso?)");
-  $("obdb").classList.add("on");let k=0,bad=0;
+  $("obdb").classList.add("on");if(obdPort&&!c.ser){c.ser=true;save()}let k=0,bad=0;
   while(id===obdRun){const sp=++k%4===0,a=await obdCmd(sp?"010D1":"010C1"),m=a.match(sp?/410D([0-9A-F]{2})/:/410C([0-9A-F]{4})/),now=performance.now();
    if(m){bad=0;if(sp){od.kmh=parseInt(m[1],16);od.kat=now}else{od.rpm=parseInt(m[1],16)/4;od.at=now;calFeed(now)}obdSay("OBD collegato: "+Math.round(od.rpm)+" giri")}else if(++bad>8)throw new Error("risposte non valide")}
- }catch(e){if(id!==obdRun)return;od.at=0;$("obdb").classList.remove("on");obdSay("OBD: "+e.message.replace(/\.+$/,"")+". Riprovo…"+(obdInfo?"\nCanali: "+obdInfo:""));try{obdDev.gatt.disconnect()}catch{}await wait(3000)}}}
-function obdStop(){obdRun++;try{obdDev?.gatt.disconnect()}catch{}obdDev=null;od.at=0;obdDone=null;$("obdb").textContent="Collega OBD";$("obdb").classList.remove("on");obdSay("")}
-$("obdb").onclick=async()=>{if(obdDev){obdStop();return}
+ }catch(e){if(id!==obdRun)return;od.at=0;$("obdb").classList.remove("on");obdSay("OBD: "+e.message.replace(/\.+$/,"")+". Riprovo…"+(obdInfo?"\nCanali: "+obdInfo:""));await obdShut();await wait(3000)}}}
+function obdStop(){obdRun++;obdShut();obdDev=obdPort=null;od.at=0;obdDone=null;$("obdb").textContent="Collega OBD";$("obdb").classList.remove("on");obdSay("")}
+const PAIR="Prima abbina il lettore: Impostazioni del telefono, Connessioni, Bluetooth, scegli VEEPEAK, PIN 1234. Poi premi di nuovo Collega OBD.";
+$("obdb").onclick=async()=>{if(obdDev||obdPort){obdStop();return}
+ if(!navigator.serial){obdSay("Questo browser non può usare il lettore: aggiorna Chrome e apri l'app con Chrome.");return}
+ try{const L=await navigator.serial.getPorts();obdPort=c.ser&&L.length===1?L[0]:await navigator.serial.requestPort();obdInfo="";c.ser=false;save();obdLoop()}
+ catch(e){obdPort=null;obdSay(e.name==="NotFoundError"?"Nessun lettore scelto. "+PAIR:"OBD: "+e.message)}};
+$("oble").onclick=async()=>{if(obdDev||obdPort)obdStop();
  if(!navigator.bluetooth){obdSay("Questo browser non usa il Bluetooth: apri l'app con Chrome.");return}
  try{obdDev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:"VEEPEAK"},{namePrefix:"OBD"},{services:[0xfff0]}],optionalServices:OBDS});obdLoop()}catch(e){obdDev=null;obdSay("Nessun lettore scelto.")}};
 // taratura: giri veri (OBD) divisi per la velocità GPS, solo ad andatura costante
