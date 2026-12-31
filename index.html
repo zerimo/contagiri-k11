@@ -95,7 +95,7 @@ body.neon{--gc:#ffe600!important;--ink:#eafcff;--dim:#c58cff;--go:#ff2bd6;--line
 <section id="smp" hidden><p><b>Marcia inserita</b> <span class="n">la tocca solo il passeggero</span></p><div id="ga"><button data-d="-1">▼ Scala</button><button data-d="1">▲ Sali</button></div><div id="gb"></div><p id="ss">Registrazione ferma</p></section>
 <div class="act" id="act"><button id="go">Avvia</button><button id="demo">Prova simulata</button><button id="rec">Registra diario</button></div>
 <div class="act"><button id="obdb" style="flex:1">Collega OBD</button></div>
-<p id="obds" style="text-align:center;font-size:13px;color:var(--dim);margin:0 0 10px"></p>
+<p id="obds" style="white-space:pre-line;overflow-wrap:anywhere;text-align:center;font-size:13px;color:var(--dim);margin:0 0 10px"></p>
 <details id="cal"><summary>Taratura con OBD</summary>
 <p id="calt" style="font-size:14px;white-space:pre-line"></p>
 <button id="calr">Azzera la taratura</button></details>
@@ -304,12 +304,19 @@ const obdSay=t=>{if($("obds").textContent!==t)$("obds").textContent=t};
 const obdFresh=now=>od.at&&now-od.at<1500;
 function obdCmd(t,ms=3000){return new Promise((ok,ko)=>{obdBuf="";const tm=setTimeout(()=>{obdDone=null;ko(new Error("nessuna risposta"))},ms);
  obdDone=r=>{clearTimeout(tm);obdDone=null;ok(r)};const b=new TextEncoder().encode(t+"\r");
- (obdTx.properties.writeWithoutResponse?obdTx.writeValueWithoutResponse(b):obdTx.writeValue(b)).catch(e=>{clearTimeout(tm);obdDone=null;ko(e)})})}
-async function obdOpen(){const g=await obdDev.gatt.connect();let rx=null;obdTx=null;
- for(const sv of await g.getPrimaryServices()){const L=await sv.getCharacteristics(),n=L.find(x=>x.properties.notify||x.properties.indicate),w=L.find(x=>x.properties.write||x.properties.writeWithoutResponse);if(n&&w){rx=n;obdTx=w;break}}
- if(!rx)throw new Error("lettore non riconosciuto");
- rx.addEventListener("characteristicvaluechanged",e=>{obdBuf+=new TextDecoder().decode(e.target.value);if(obdBuf.includes(">"))obdDone?.(obdBuf.replace(/[\s>\0]/g,""))});
- await rx.startNotifications()}
+ Promise.resolve().then(()=>obdNoResp?obdTx.writeValueWithoutResponse(b):obdTx.writeValueWithResponse?obdTx.writeValueWithResponse(b):obdTx.writeValue(b)).catch(e=>{clearTimeout(tm);obdDone=null;ko(e)})})}
+const obdHear=e=>{obdBuf+=new TextDecoder().decode(e.target.value);if(obdBuf.includes(">"))obdDone?.(obdBuf.replace(/[\s>\0]/g,""))};
+// il lettore può esporre più canali: si provano tutti finché uno risponde a un comando
+let obdNoResp=false,obdInfo="";
+async function obdOpen(){const g=await obdDev.gatt.connect(),pairs=[],seen=[],short=u=>String(u||"?").replace(/^0000|-0000-1000-8000-00805f9b34fb$/g,"").slice(0,8);
+ for(const sv of await g.getPrimaryServices()){let L=[];try{L=await sv.getCharacteristics()}catch(e){seen.push(short(sv.uuid)+": "+e.message);continue}
+  seen.push(short(sv.uuid)+" ["+L.map(x=>short(x.uuid)+" "+["read","write","writeWithoutResponse","notify","indicate"].filter(k=>x.properties[k]).map(k=>k==="writeWithoutResponse"?"wnr":k).join("/")).join(", ")+"]");
+  const N=L.filter(x=>x.properties.notify||x.properties.indicate),W=L.filter(x=>x.properties.write||x.properties.writeWithoutResponse);
+  for(const n of N)for(const w of[...W].sort((a,b)=>(a===n)-(b===n))){if(w.properties.writeWithoutResponse)pairs.push([n,w,true]);if(w.properties.write)pairs.push([n,w,false])}}
+ let why="nessun canale adatto";
+ for(const[n,w,nr]of pairs){try{n.removeEventListener?.("characteristicvaluechanged",obdHear);n.addEventListener("characteristicvaluechanged",obdHear);await n.startNotifications();obdTx=w;obdNoResp=nr;await obdCmd("ATI",2500);obdInfo="";return}
+  catch(e){why=e.message;n.removeEventListener?.("characteristicvaluechanged",obdHear);if(!g.connected&&g.connected!==undefined)break}}
+ obdInfo=seen.join(" · ");throw new Error("lettore non riconosciuto ("+why+")")}
 async function obdLoop(){const id=++obdRun,wait=t=>new Promise(r=>setTimeout(r,t));
  while(id===obdRun&&obdDev){try{
   obdSay("Collego il lettore…");await obdOpen();$("obdb").textContent="Scollega OBD";
@@ -318,7 +325,7 @@ async function obdLoop(){const id=++obdRun,wait=t=>new Promise(r=>setTimeout(r,t
   $("obdb").classList.add("on");let k=0,bad=0;
   while(id===obdRun){const sp=++k%4===0,a=await obdCmd(sp?"010D1":"010C1"),m=a.match(sp?/410D([0-9A-F]{2})/:/410C([0-9A-F]{4})/),now=performance.now();
    if(m){bad=0;if(sp){od.kmh=parseInt(m[1],16);od.kat=now}else{od.rpm=parseInt(m[1],16)/4;od.at=now;calFeed(now)}obdSay("OBD collegato: "+Math.round(od.rpm)+" giri")}else if(++bad>8)throw new Error("risposte non valide")}
- }catch(e){if(id!==obdRun)return;od.at=0;$("obdb").classList.remove("on");obdSay("OBD: "+e.message+". Riprovo…");try{obdDev.gatt.disconnect()}catch{}await wait(3000)}}}
+ }catch(e){if(id!==obdRun)return;od.at=0;$("obdb").classList.remove("on");obdSay("OBD: "+e.message.replace(/\.+$/,"")+". Riprovo…"+(obdInfo?"\nCanali: "+obdInfo:""));try{obdDev.gatt.disconnect()}catch{}await wait(3000)}}}
 function obdStop(){obdRun++;try{obdDev?.gatt.disconnect()}catch{}obdDev=null;od.at=0;obdDone=null;$("obdb").textContent="Collega OBD";$("obdb").classList.remove("on");obdSay("")}
 $("obdb").onclick=async()=>{if(obdDev){obdStop();return}
  if(!navigator.bluetooth){obdSay("Questo browser non usa il Bluetooth: apri l'app con Chrome.");return}
