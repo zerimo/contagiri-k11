@@ -103,14 +103,45 @@ body.neon{--gc:#ffe600!important;--ink:#eafcff;--dim:#c58cff;--go:#ff2bd6;--line
 .short:not(.bar) .gbox{display:none}
 .short:not(.bar) .pair{flex-direction:column}.short:not(.bar) .pair #gear{display:block!important}
 .short:not(.bar) .pair>span:nth-child(3){order:0}.short:not(.bar) .pair>span:nth-child(1){order:1}.short:not(.bar) .pair>span:nth-child(2){order:2}
-@media(max-height:290px){.short #st,.short #mode{display:none!important}.short main>section:first-of-type{height:calc(100svh - 12px)}}
+@media(max-height:290px){.short #st,.short #mode:not(.sug),.short #fg .tx{display:none!important}.short.bar #mode.sug{font-size:15px;line-height:16px}.short:not(.bar) .pair{padding-top:0;gap:3px}.short:not(.bar) .pair>span:nth-child(3){padding-right:52px}.short:not(.bar) .pair #gear,.short:not(.bar) #ghost{font-size:50px}.short:not(.bar) .pair b,.short:not(.bar) .pair #rpm{font-size:24px}.short:not(.bar) #mode.sug{font-size:15px;line-height:16px}.short main>section:first-of-type{height:calc(100svh - 12px)}}
+/* benzina e modalità di guida */
+main{position:relative}#st{padding:0 58px;text-align:center;font-size:13px}
+#fb,#md{position:absolute;top:6px;z-index:5;width:56px;height:56px;padding:0;border-radius:18px;border:1px solid #4b5357;background:#1d2326;color:#ff7a1a;font:700 13px/1 system-ui,sans-serif;touch-action:manipulation}#fb{right:10px;display:grid;place-items:center}#fb svg{width:28px;height:28px}#md{left:10px}#md.eco{color:#3fd06a;border-color:#2f7a48}#md.sport{color:#ff6a4d;border-color:#8a3a2c}#md.off{color:#a5aaa2}
+#sl{gap:6px}#sl i{flex:0 0 24px}
+#mode.sug{display:inline-block;font-size:20px;line-height:22px;font-weight:700;letter-spacing:0;text-transform:none;color:#101312;background:#3fd06a;border-radius:8px;padding:2px 10px;margin:-2px 0}#mode.sug.dn{background:#ffb01a}
+#fg{display:block;width:100%;padding:4px 0 6px;margin:0 0 6px;border:0;background:none;color:var(--ink);font:inherit;text-align:left}
+#fg .ln{display:grid;grid-template-columns:14px 1fr 14px;gap:10px;align-items:center;font-size:14px;font-weight:700}#fg .ln s{text-decoration:none;text-align:center}#fg .ln s:first-child{color:var(--red)}
+#fg .tk{position:relative;height:8px;border-radius:4px;background:#2c3235}#fg .tk i{position:absolute;inset:0 auto 0 0;width:0;border-radius:4px;background:#3fd06a}#fg .tk i.lo{background:#ffb01a}#fg .tk u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:#8d9691}
+#fg .tx{display:flex;justify-content:space-between;font-size:14px;margin-top:7px;white-space:nowrap}#fg .tx b{font-weight:700}#fg .tx span{color:var(--dim)}
+.short #fg{flex:none;margin:0;padding:2px 0}.short #fg .tx{margin-top:4px;font-size:13px}.short:not(.bar) #fg{grid-column:1/-1}.short #fb,.short #md{width:48px;height:48px;border-radius:14px}
+.short:not(.bar) main>section:first-of-type{grid-template-rows:auto minmax(0,1fr) auto}.short:not(.bar) .pair{padding-top:14px}
+@media(orientation:landscape) and (max-height:520px){body:not(.bar):not(.short) #dial{grid-row:2/4}body:not(.bar):not(.short) .pair{grid-row:2;align-self:end}body:not(.bar):not(.short) #fg{grid-column:2;grid-row:3;align-self:center}}
+dialog{box-sizing:border-box;border:0;color:var(--ink);background:#171c1e;font:inherit;max-width:620px}dialog::backdrop{background:#000b}
+#pn{width:100%;margin:auto auto 0;border-radius:26px 26px 0 0;padding:18px 18px max(20px,env(safe-area-inset-bottom));max-height:96dvh;overflow:auto}
+#hs{width:100%;height:100dvh;max-height:none;margin:0 auto;padding:16px 18px 30px;overflow:auto;background:#101415}
+dialog header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}dialog h2{margin:0;font-size:24px}dialog h3{margin:22px 0 8px;font-size:17px}
+dialog button{min-height:48px;padding:0 18px;border-radius:24px;border:1px solid #58615f;background:none;color:var(--ink);font:inherit;font-weight:600}dialog .k{background:#ff7a1a;border-color:#ff7a1a;color:#16100a}dialog .tl{border:0;padding:0 4px;color:#ff9a4d}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fl{display:block;font-size:15px;color:#b9c0bd;margin:0 0 12px}.fl span{display:flex;align-items:center;gap:8px;height:60px;margin-top:6px;padding:0 14px;border:1px solid #58615f;border-radius:14px;background:#0e1213}.fl span:focus-within{border-color:#ff7a1a}.fl input{flex:1;width:0;min-height:0;height:100%;border:0;padding:0;background:none;color:var(--ink);font-size:27px;font-weight:700;outline:0}
+.ck{display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px}.ck input{width:24px;min-height:24px;height:24px;flex:none;accent-color:#ff7a1a}
+.tt{display:flex;justify-content:space-between;align-items:baseline;margin:10px 2px 14px;font-size:17px}.tt b{font-size:31px}.er{color:#ff8a70;min-height:22px;margin:0 0 8px;font-size:15px}.bt{display:grid;grid-template-columns:1fr 2fr;gap:12px}.bt button{min-height:56px;border-radius:28px;padding:0 10px}.bt.e{grid-template-columns:1fr 1fr}
+.cr{display:grid;grid-template-columns:72px 1fr 92px;align-items:center;gap:10px;margin:10px 0}.cr i{display:block;height:15px;border-radius:5px;background:#ff7a1a}.cr.o i{background:#8fa0a0}.cr.ge i{background:#3fd06a}.cr.gs i{background:#ff6a4d}.cr b{text-align:right;font-size:18px}
+.su{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 4px;padding:14px 0;border:solid #353c3e;border-width:1px 0}.su b{display:block;font-size:26px}.su span,.nt{font-size:14px;color:#b9c0bd}.nt{margin:6px 0}
+.rw{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid #2b3234;font-size:17px}.rw span{color:#b9c0bd;font-size:15px}.rw>:nth-child(even){text-align:right}
+#lv{width:100%;height:44px;accent-color:#ff7a1a}
+.neon #fb,.neon #md{border:2px solid #00f0ff;border-radius:10px;background:#0c0020;color:#00f0ff;box-shadow:0 0 12px #00f0ff77}.neon #md.eco{color:#39ff88;border-color:#39ff88;box-shadow:0 0 12px #39ff8877}.neon #md.sport{color:#ff7be6;border-color:#ff2bd6;box-shadow:0 0 12px #ff2bd677}
+.neon #fg .tk{background:#2a0c52;border-radius:0}.neon #fg .tk i{background:#00f0ff;border-radius:0;box-shadow:0 0 10px #00f0ff99}.neon #fg .tk i.lo{background:#ff2bd6}.neon #fg .tk u{background:#c58cff}
+.neon .pair #mode.sug{color:#07000f;background:#39ff88;box-shadow:0 0 14px #39ff88aa}.neon .pair #mode.sug.dn{background:#ffe600}
+.neon #pn,.neon #hs{background:#13002a}.neon #lv,.neon .ck input{accent-color:#ff2bd6}.neon #pn{border:2px solid #ff2bd6;border-bottom:0;box-shadow:0 0 26px #ff2bd688}.neon dialog h2{color:#ff7be6}.neon .fl,.neon .fl span,.neon .rw span,.neon .su span,.neon .nt{color:#cfa8ff}.neon .fl span{background:#07000f;border:2px solid #00f0ff;border-radius:8px}.neon .fl input{font-family:Seg,monospace;font-weight:400;color:#00f0ff}.neon .tt b,.neon .su b{font-family:Seg,monospace;font-weight:400;color:#ffe600;text-shadow:0 0 10px #ffb000}
+.neon dialog button{border-radius:8px}.neon dialog .k{background:#ff2bd6;border-color:#ff2bd6;color:#1a0016}.neon dialog .tl{color:#00f0ff}.neon .rw,.neon .su{border-color:#4a1a7a}.neon .cr i{background:#ff2bd6;border-radius:0}.neon .cr.o i{background:#00f0ff}.neon .cr.ge i{background:#39ff88}
 </style></head><body><main id="m">
+<button id="md" class="eco" aria-label="Modalità di guida">ECO</button><button id="fb" aria-label="Aggiungi pieno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M2.5 21h13M7 7h4v4H7zM14 12h2a2 2 0 0 1 2 2v3a1.6 1.6 0 0 0 3.2 0V9L18 5.8"/></svg></button>
 <p id="st" role="status">Premi Avvia e consenti la posizione.</p>
 <section>
 <div id="sl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <svg id="dial" viewBox="0 0 400 400" aria-hidden="true"></svg>
 <svg id="bar" viewBox="0 0 400 92" aria-hidden="true"></svg>
 <div class="pair"><span><b id="rpm">—</b> giri</span><span><b id="kmh">—</b> km/h</span><span><span class="roll"><b id="gear">—</b><i id="ghost" aria-hidden="true"></i></span> <span id="mode">stimata</span></span></div>
+<button id="fg" aria-label="Livello benzina"><span class="ln"><s>R</s><span class="tk"><i id="fi"></i><u style="left:25%"></u><u style="left:50%"></u><u style="left:75%"></u></span><s>F</s></span><span class="tx"><b id="ft">Tocca per impostare la benzina</b><span id="fc"></span></span></button>
 </section>
 <section id="smp" hidden><p><b>Marcia inserita</b> <span class="n">la tocca solo il passeggero</span></p><div id="ga"><button data-d="-1">▼ Scala</button><button data-d="1">▲ Sali</button></div><div id="gb"></div><p id="ss">Registrazione ferma</p></section>
 <div class="act" id="act"><button id="go">Avvia</button><button id="demo">Prova simulata</button><button id="rec">Registra diario</button></div>
@@ -118,7 +149,7 @@ body.neon{--gc:#ffe600!important;--ink:#eafcff;--dim:#c58cff;--go:#ff2bd6;--line
 <p id="obds" style="white-space:pre-line;overflow-wrap:anywhere;text-align:center;font-size:13px;color:var(--dim);margin:0 0 10px"></p>
 <details id="cal"><summary>Taratura con OBD</summary>
 <p id="calt" style="font-size:14px;white-space:pre-line"></p>
-<button id="calr">Azzera la taratura</button> <button id="oble">Collega con Bluetooth LE</button><p style="font-size:12px;color:var(--dim)">Versione 4</p></details>
+<button id="calr">Azzera la taratura</button> <button id="oble">Collega con Bluetooth LE</button><p style="font-size:12px;color:var(--dim)">Versione 6</p></details>
 <details id="more"><summary>Marce e microfono</summary>
 <section id="gears"></section>
 <section id="ear"><p><b id="hear">Microfono spento</b></p><canvas id="sp" role="img" aria-label="Spettro del suono con le frequenze attese per ogni marcia"></canvas>
@@ -134,7 +165,8 @@ body.neon{--gc:#ffe600!important;--ink:#eafcff;--dim:#c58cff;--go:#ff2bd6;--line
 <label class="w">Animazione del cambio marcia<select id="anim"><option value="1">Accesa</option><option value="0">Spenta</option></select></label>
 <label class="w">Quota nel diario<select id="alt"><option value="1">Sì, senza il percorso</option><option value="0">No</option></select></label>
 <label class="w">Avvio<select id="auto"><option value="1">Automatico all’apertura</option><option value="0">Solo con il pulsante</option></select></label>
-<label class="w">Luce di cambiata<select id="shift"><option value="eco">Consumi</option><option value="sport">Sportiva</option><option value="off">Spenta</option></select></label>
+<label>Litri fino alla riserva<input id="cap" type="text" inputmode="decimal"></label>
+<label class="w">Consiglio di cambiata<select id="shift"><option value="eco">Eco</option><option value="sport">Sportiva</option><option value="off">Spenta</option></select></label>
 <label>Soglia consumi (giri)<input id="eco" type="number" step="100" inputmode="numeric"></label>
 <label>Soglia sportiva (giri)<input id="sport" type="number" step="100" inputmode="numeric"></label>
 <label class="w">Cambio<select id="box"></select></label>
@@ -149,6 +181,13 @@ body.neon{--gc:#ffe600!important;--ink:#eafcff;--dim:#c58cff;--go:#ff2bd6;--line
 <p class="n">L’audio viene analizzato sul telefono e non viene salvato: il diario contiene solo numeri. Tocca una marcia per bloccarla, ritoccala per tornare in automatico. Fallo solo da fermo.</p>
 </details>
 </main>
+<dialog id="pn"><form id="pf" method="dialog" novalidate><header><h2>Nuovo pieno</h2><button type="button" class="tl" id="toh">Storico</button></header>
+<div class="fr"><label class="fl">Litri<span><input id="pl" inputmode="decimal" autocomplete="off">l</span></label><label class="fl">Prezzo al litro<span><input id="pp" inputmode="decimal" autocomplete="off">€</span></label></div>
+<label class="fl">Km sul contachilometri<span><input id="pk" inputmode="numeric" autocomplete="off">km</span></label>
+<label class="ck"><input type="checkbox" id="pu" checked>Serbatoio riempito fino all’orlo</label>
+<div class="tt"><span>Totale</span><b id="pt">0,00 €</b></div><p class="er" id="pe" role="alert"></p>
+<div class="bt"><button type="button" id="px">Annulla</button><button class="k" id="ps">Salva pieno</button></div></form></dialog>
+<dialog id="hs"><header><h2>Consumi</h2><button type="button" class="tl" id="hx">Chiudi</button></header><div id="hb"></div></dialog>
 <script>{
 const $=i=>document.getElementById(i);
 const B=[
@@ -217,11 +256,11 @@ function classify(p,W,z,v,dt,a=0){
  const calm=Math.max(0,1-Math.abs(a)/.5); // velocità costante: cambiare marcia o tenere giri alti è improbabile
  const l=c.r.map((_,i)=>{const n=rpmOf(v,i);let q=-99;
   // in accelerazione il GPS resta indietro: prova anche la velocità di 0,3-1,2 s più avanti
-  for(const d of Math.abs(a)>.35?[0,.3,.6,.9,1.2]:[0]){const f=n/30*(1+Math.max(-.16,Math.min(.16,a*d/v)));q=Math.max(q,over(W,f,z)+.5*over(W,1.5*f,z)+.6*over(W,2*f,z)+.2*over(W,3*f,z)-3*d)}
+  for(const d of Math.abs(a)>.35?[0,.3,.6,.9,1.2]:[0]){const f=n/30*(1+Math.max(-.16,Math.min(.16,a*d/v)));q=Math.max(q,1.4*over(W,f,z)+.4*over(W,1.5*f,z)+.6*over(W,2*f,z)+.2*over(W,3*f,z)-3*d)}
   if(i===0&&p[0]<.2)q-=12*Math.max(0,Math.min(1,(v*3.6-12)/8));
- return q/5-(n<900||n>c.red+300?8:0)-Math.max(0,(n-4500)/800)-calm*Math.max(0,(n-3600)/500)-Math.max(0,(1400-n)/250)});
+ return q/5-(n<900||n>c.red+300?8:0)-Math.max(0,(n-4500)/800)-calm*Math.max(0,(n-3000)/500)-Math.max(0,(1400-n)/250)});
  const q0=f=>over(W,f,z)+.6*over(W,2*f,z);l.push(q0(27.5)/5-2);
- const st=Math.pow(.96+.03*calm,dt/.53),A=[0,1,2,3,4,5].map(i=>{let t=0;for(let j=0;j<6;j++){const w=k=>i===5||k===5||Math.abs(i-k)===1?1:.25;if(i===j){t+=p[j]*st;continue}
+ const st=Math.pow(.96+.039*calm,dt/.53),A=[0,1,2,3,4,5].map(i=>{let t=0;for(let j=0;j<6;j++){const w=k=>i===5||k===5||Math.abs(i-k)===1?1:.25;if(i===j){t+=p[j]*st;continue}
    let sum=0;for(let k=0;k<6;k++)if(k!==j)sum+=j===5||k===5||Math.abs(k-j)===1?1:.25;t+=p[j]*(1-st)*(j===5?1:w(j))/sum}return t});
  const mx=Math.max(...l),k=dt/.53,o=A.map((x,i)=>x*Math.exp((l[i]-mx)*k)),S=o.reduce((x,y)=>x+y,0);return o.map(x=>x/S)}
 // giri dal solo suono; al minimo la 2ª armonica è più forte, quindi controlla anche la metà
@@ -240,7 +279,7 @@ function listen(now){if(!an||now-lastA<100)return;lastA=now;W=whiten();
   if(e!==null){adj+=(e-adj)*.4;adjAt=now}else if(now-adjAt>500)adj*=.9;
   if(g!==null&&g<5&&Math.abs(acc)<.4){const f=rpmOf(v,g)/30,[d,pf]=peak(f,.04);if(d>10){off.push(pf/f-1);if(off.length>150)off.shift()}}
  }else{pr=pr.map(()=>1/6);adj=0}
- if(log&&log.length<4800&&now-log.at>=500){log.at=now;log.push([(now-log.t0)/1000,v*3.6,...pr,snd,c.sample?real:obdTrue,shown[0],shown[1],acc].map(x=>+x.toFixed(2)).join(",")+","+clock(new Date())+","+(log.alt?(quota==null?"":quota.toFixed(1))+",":"")+(obdFresh(now)?od.rpm:"")+","+(od.kmh!=null&&now-od.kat<3000?od.kmh:"")+","+[...W,...(log.hi?high():[])].map(x=>+x.toFixed(2)).join(","))}
+ if(log&&log.length<4800&&now-log.at>=500){log.at=now;log.push([(now-log.t0)/1000,v*3.6,...pr,snd,c.sample?real:obdTrue,shown[0],shown[1],acc].map(x=>+x.toFixed(2)).join(",")+","+clock(new Date())+","+(log.alt?(quota==null?"":quota.toFixed(1))+",":"")+(obdFresh(now)?od.raw:"")+","+(od.kmh!=null&&now-od.kat<3000?od.kmh:"")+","+(od.air!=null&&now-od.aat<4000?od.air.toFixed(2):"")+","+fuF.toFixed(2)+","+c.shift+","+[...W,...(log.hi?high():[])].map(x=>+x.toFixed(2)).join(","))}
  paint(ok)}
 const heard=()=>{if(!an)return null;let i=pr.indexOf(Math.max(...pr));return pr[i]>.7?i:null};
 function paint(ok){const k=$("sp"),d=devicePixelRatio||1,w=k.clientWidth,h=k.clientHeight;if(k.width!==Math.round(w*d)){k.width=Math.round(w*d);k.height=Math.round(h*d)}
@@ -253,8 +292,8 @@ function paint(ok){const k=$("sp"),d=devicePixelRatio||1,w=k.clientWidth,h=k.cli
  $("hear").textContent=!ok?(snd?`Motore sentito: circa ${Math.round(snd/50)*50} giri`:"Motore non riconosciuto"):g===null?"Marcia incerta":g===5?(snd?"Nessuna marcia corrisponde: folle o frizione?":"Motore coperto dal rumore"):`Marcia riconosciuta: ${g+1}ª (${Math.round(pr[g]*100)}%)`;
  $("hint").textContent=off.length>50?`Scarto medio tra suono e GPS: ${(a*100).toFixed(1).replace(".",",")}%. Se resta stabile, sommalo a Correzione giri.`:"Le linee numerate sono le frequenze attese per ogni marcia. Quella giusta cade su un picco."}
 $("rec").onclick=()=>{if(!log){if(!an){$("hear").textContent="Premi prima Avvia e consenti il microfono";$("st").textContent="Premi prima Avvia e consenti il microfono";return}log=[];log.t0=log.at=performance.now();log.hz=hz;log.hi=!!c.sample;log.alt=!!c.alt;log.start=new Date();$("rec").textContent="Ferma e salva il diario";$("rec").classList.add("on");return}
- const head=["s","kmh","p1","p2","p3","p4","p5","pfolle","giri_suono","marcia_vera","marcia_app","giri_app","acc","ora",...(log.alt?["quota"]:[]),"obd_giri","obd_kmh",...Array.from({length:Math.ceil(NB/log.hz)},(_,i)=>"hz"+(i*log.hz).toFixed(1)),...(log.hi?Array.from({length:hiN(log.hz)},(_,k)=>"alto"+((Math.ceil(NB/log.hz)+k*4+1.5)*log.hz).toFixed(0)):[])].join(",");
- const cfg="# inizio "+day(log.start)+" "+clock(log.start)+" | rapporti "+c.r.join(" ")+" finale "+c.fin+" gomme "+[c.tw,c.ta,c.tr].join("/")+" correzione "+c.cor+(c.sample?" | auto "+c.car.replace(/[,\n]/g," ")+" | condizioni "+c.cond.replace(/[,\n]/g," "):"");
+ const head=["s","kmh","p1","p2","p3","p4","p5","pfolle","giri_suono","marcia_vera","marcia_app","giri_app","acc","ora",...(log.alt?["quota"]:[]),"obd_giri","obd_kmh","obd_aria","litri_ora","modo",...Array.from({length:Math.ceil(NB/log.hz)},(_,i)=>"hz"+(i*log.hz).toFixed(1)),...(log.hi?Array.from({length:hiN(log.hz)},(_,k)=>"alto"+((Math.ceil(NB/log.hz)+k*4+1.5)*log.hz).toFixed(0)):[])].join(",");
+ const cfg="# inizio "+day(log.start)+" "+clock(log.start)+" | rapporti "+c.r.join(" ")+" finale "+c.fin+" gomme "+[c.tw,c.ta,c.tr].join("/")+" correzione "+c.cor+" | obd "+(od.pid||"-")+" aria "+(od.src||"-")+(c.sample?" | auto "+c.car.replace(/[,\n]/g," ")+" | condizioni "+c.cond.replace(/[,\n]/g," "):"");
  const a=document.createElement("a"),u=URL.createObjectURL(new Blob([[cfg,head,...log].join("\n")],{type:"text/csv"}));a.href=u;a.download=c.sample?fileName():`diario-k11_${day(log.start)}_${clock(log.start).slice(0,5).replace(":","")}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);log=null;$("rec").classList.remove("on");$("rec").textContent="Registra diario"};
 
 // circonferenza di rotolamento: circa 3% meno di quella geometrica
@@ -313,12 +352,12 @@ function sampling(){const on=!!c.sample;document.body.classList.toggle("smp",on)
 $("sample").value=c.sample;$("sample").onchange=e=>{c.sample=+e.target.value;if(!c.sample)$("gb").lastChild.click();save();sampling()};
 for(const k of["car","cond"]){$(k).value=c[k];$(k).oninput=e=>{c[k]=e.target.value;save()}}
 sampling();
-for(const k of["auto","shift","alt","anim"]){$(k).value=c[k];$(k).onchange=e=>{c[k]=k!=="shift"?+e.target.value:e.target.value;save()}}
+for(const k of["auto","shift","alt","anim"]){$(k).value=c[k];$(k).onchange=e=>{c[k]=k!=="shift"?+e.target.value:e.target.value;save();if(k==="shift")mdShow()}}
 $("skin").value=c.skin;$("skin").onchange=e=>{c.skin=e.target.value;save();dial();look()};
 look();addEventListener("resize",look);$("look").value=c.look;$("look").onchange=e=>{c.look=e.target.value;save();look()};
 // lancetta: molla smorzata, con un minimo di inerzia come uno strumento vero
 // lettore OBD Bluetooth LE (tipo ELM327). Legge soltanto giri e velocità, non scrive nulla in centralina
-let od={rpm:0,at:0,kmh:null,kat:0},obdDev=null,obdTx=null,obdBuf="",obdDone=null,obdRun=0;
+let od={air:null,aat:0,iat:298,rpm:0,raw:0,step:0,seen:0,at:0,kmh:null,kat:0},obdDev=null,obdTx=null,obdBuf="",obdDone=null,obdRun=0;
 const OBDS=[0xfff0,0xffe0,0x18f0,"e7810a71-73ae-499d-8c15-faa9aef0c3f2"];
 const obdSay=t=>{if($("obds").textContent!==t)$("obds").textContent=t};
 const obdFresh=now=>od.at&&now-od.at<1500;
@@ -327,6 +366,9 @@ function obdCmd(t,ms=3000){return new Promise((ok,ko)=>{obdBuf="";const tm=setTi
  Promise.resolve().then(()=>obdSer?obdSer.w.write(b):obdNoResp?obdTx.writeValueWithoutResponse(b):obdTx.writeValueWithResponse?obdTx.writeValueWithResponse(b):obdTx.writeValue(b)).catch(e=>{clearTimeout(tm);obdDone=null;ko(e)})})}
 const obdHear=e=>{obdBuf+=new TextDecoder().decode(e.target.value);if(obdBuf.includes(">"))obdDone?.(obdBuf.replace(/[\s>\0]/g,""))};
 // il lettore può esporre più canali: si provano tutti finché uno risponde a un comando
+// certe centraline danno i giri a scatti (sulla Micra 40), arrotondati per difetto: si aggiunge mezzo scatto
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function obdRpm(x){if(x>0&&x!==od.raw){od.step=gcd(Math.round(x*4),od.step);od.seen++}od.raw=x;od.rpm=x>0&&od.seen>=8&&od.step<=400?x+od.step/8:x}
 let obdNoResp=false,obdInfo="";
 // Bluetooth classico (porta seriale): è la via che il Veepeak prevede per Android
 let obdPort=null,obdSer=null,obdClosing=null;
@@ -353,9 +395,14 @@ async function obdLoop(){const id=++obdRun,wait=t=>new Promise(r=>setTimeout(r,t
   obdSay("Collego il lettore…");await obdOpen();if(id!==obdRun)return;
   for(const t of["ATZ","ATE0","ATL0","ATS0","ATH0","ATSP0"])await obdCmd(t,5000);
   obdSay("Cerco la centralina…");const r=await obdCmd("0100",15000);if(!r.includes("4100"))throw new Error("la centralina non risponde (quadro acceso?)");
+  const bm=parseInt(r.match(/4100([0-9A-F]{8})/)?.[1]||"0",16)>>>0,has=x=>!!(bm>>>(32-x)&1);let ap=has(16)?"10":has(11)?"0B":has(4)?"04":null,ab=0;od.src=ap;od.pid=r.match(/4100([0-9A-F]{8})/)?.[1]||"";
+  if(ap==="0B"&&has(15)){const q=(await obdCmd("010F1")).match(/410F([0-9A-F]{2})/);if(q)od.iat=parseInt(q[1],16)+233}
   $("obdb").classList.add("on");if(obdPort&&!c.ser){c.ser=true;save()}let k=0,bad=0;
-  while(id===obdRun){const sp=++k%4===0,a=await obdCmd(sp?"010D1":"010C1"),m=a.match(sp?/410D([0-9A-F]{2})/:/410C([0-9A-F]{4})/),now=performance.now();
-   if(m){bad=0;if(sp){od.kmh=parseInt(m[1],16);od.kat=now}else{od.rpm=parseInt(m[1],16)/4;od.at=now;calFeed(now)}obdSay("OBD collegato: "+Math.round(od.rpm)+" giri")}else if(++bad>8)throw new Error("risposte non valide")}
+  while(id===obdRun){const sp=++k%4===0;if(ap&&k%4===2){const q=(await obdCmd("01"+ap+"1")).match(new RegExp("41"+ap+(ap==="10"?"([0-9A-F]{4})":"([0-9A-F]{2})")));
+    if(q){const x=parseInt(q[1],16);od.air=ap==="10"?x/100:ap==="0B"?od.rpm/120*VH*.8*x*28.97/(8.314*od.iat):x/255*od.rpm/120*VH*1.18*torq(od.rpm)/79*.9;od.aat=performance.now();ab=0}else if(++ab>5){ap=null;od.air=null}
+    continue}
+   const a=await obdCmd(sp?"010D1":"010C1"),m=a.match(sp?/410D([0-9A-F]{2})/:/410C([0-9A-F]{4})/),now=performance.now();
+   if(m){bad=0;if(sp){od.kmh=parseInt(m[1],16);od.kat=now}else{obdRpm(parseInt(m[1],16)/4);od.at=now;calFeed(now)}obdSay("OBD collegato: "+Math.round(od.rpm)+" giri")}else if(++bad>8)throw new Error("risposte non valide")}
  }catch(e){if(id!==obdRun)return;od.at=0;$("obdb").classList.remove("on");obdSay("OBD: "+e.message.replace(/\.+$/,"")+". Riprovo…"+(obdInfo?"\nCanali: "+obdInfo:""));await obdShut();await wait(3000)}}}
 function obdStop(){obdRun++;obdShut();obdDev=obdPort=null;od.at=0;obdDone=null;$("obdb").textContent="Collega OBD";$("obdb").classList.remove("on");obdSay("")}
 const PAIR="Prima abbina il lettore: Impostazioni del telefono, Connessioni, Bluetooth, scegli VEEPEAK, PIN 1234. Poi premi di nuovo Collega OBD.";
@@ -367,19 +414,20 @@ $("oble").onclick=async()=>{if(obdDev||obdPort)obdStop();
  if(!navigator.bluetooth){obdSay("Questo browser non usa il Bluetooth: apri l'app con Chrome.");return}
  try{obdDev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:"VEEPEAK"},{namePrefix:"OBD"},{services:[0xfff0]}],optionalServices:OBDS});obdLoop()}catch(e){obdDev=null;obdSay("Nessun lettore scelto.")}};
 // taratura: giri veri (OBD) divisi per la velocità GPS, solo ad andatura costante
-if(!c.r0)c.r0=[...c.r];if(!c.cal)c.cal=[[],[],[],[],[],[]];
+if(!c.r0)c.r0=[...c.r];if(c.calv!==2){c.r=[...c.r0];c.cal=[[],[],[],[],[],[]];c.calv=2;save()}
 const K1=(i,r=c.r)=>rpmOf(1,i)/c.r[i]*r[i]; // giri per ogni m/s in quella marcia
 function obdGear(rpm,ms){if(ms<1.5||rpm<500)return null;let b=null,e=.09;c.r.forEach((_,i)=>{const d=Math.abs(rpm/ms/K1(i)-1);if(d<e){e=d;b=i}});return b}
 let steady=0,calSaved=0;
 function calFeed(now){if(!fix||now-fix.at>2500||lostAt||Math.abs(acc)>.25||v*3.6<12){steady=0;return}
- if(!steady)steady=now;if(now-steady<2500)return;
+ if(!steady)steady=now;if(now-steady<2500||od.seen<8)return;
  const i=obdGear(od.rpm,v);if(i===null||i>5)return;
  // il confronto è con i rapporti di fabbrica, così la taratura non insegue se stessa
  const q=od.rpm/v/(K1(i,c.r0));if(Math.abs(q-1)>.12)return;
  const L=c.cal[i];L.push(+q.toFixed(4));if(L.length>200)L.shift();
- if(L.length>=30){const m=[...L].sort((a,b)=>a-b)[L.length>>1];c.r[i]=+(c.r0[i]*m).toFixed(4)}
+ const m=calK();if(m)c.r=c.r0.map(r=>+(r*m).toFixed(4));
  if(now-calSaved>5000){calSaved=now;save();calShow()}}
-function calShow(){$("calt").textContent="Guida a velocità costante, qualche secondo per ogni marcia.\n"+c.r0.map((r,i)=>{const n=c.cal[i]?.length||0;return`${i+1}ª: `+(n>=30?`tarata, ${((c.r[i]/r-1)*100).toFixed(1).replace(".",",")}% dai dati di fabbrica`:`${n} letture su 30`)}).join("\n")}
+function calK(){const M=c.cal.flat().sort((a,b)=>a-b);return M.length>=60?M[M.length>>1]:0}
+function calShow(){const n=c.cal.flat().length,m=calK();$("calt").textContent=(m?`Tarato: ${m>=1?"+":""}${((m-1)*100).toFixed(2).replace(".",",")}% dai dati di fabbrica, per tutte le marce.`:`Guida a velocità costante: ${n} letture su 60.`)+"\nLetture per marcia: "+c.r0.map((_,i)=>`${i+1}ª ${c.cal[i].length}`).join(", ")}
 $("calr").onclick=()=>{c.r=[...c.r0];c.cal=[[],[],[],[],[],[]];save();calShow()};
 calShow();
 let want=0,np=0,nv=0,sweep=0,nt=performance.now();const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -391,9 +439,9 @@ function needle(now){let dt=Math.min(.1,(now-nt)/1000);nt=now;const t=now<sweep?
 let watch=null,demo=0,fix=null,prev=null,acc=0,v=0,gear=0,lock=null,wl=null,lastG=0;
 const say=t=>{if($("st").textContent!==t)$("st").textContent=t};
 const dist=(a,b)=>{const R=6371e3,d=Math.PI/180,x=(b.lon-a.lon)*d*Math.cos((a.lat+b.lat)/2*d),y=(b.lat-a.lat)*d;return R*Math.hypot(x,y)};
-let lostAt=0;
+let lostAt=0,lostW=0;
 function onSpeed(s,t){
- if(s<2&&fix&&fix.s>14&&(lostAt?t-lostAt<60000:t-fix.t<1600)){lostAt=lostAt||t;acc=0;fix.at=performance.now();return true} // nessuna auto passa da 50 a 0 in un secondo
+ if(s<2&&fix&&(lostAt?performance.now()-lostW<60000&&!(od.kmh!=null&&performance.now()-od.kat<3000&&od.kmh<5):fix.s>14&&t-fix.t<1600)){if(!lostAt){lostAt=t;lostW=performance.now()}acc=0;fix.at=performance.now();return true} // nessuna auto passa da 50 a 0 in un secondo
  lostAt=0;if(fix){const dt=(t-fix.t)/1000;if(dt>.2)acc=dt<3?Math.max(-8,Math.min(4,(s-fix.s)/dt)):0;}fix={s,t,at:performance.now()}}
 function onPos(p){const k=p.coords;quota=Number.isFinite(k.altitude)?k.altitude:null;const n={lat:k.latitude,lon:k.longitude,t:p.timestamp};let s=k.speed;
  if(!Number.isFinite(s)){if(!prev||n.t<=prev.t){prev=n;return}s=k.accuracy<25?dist(prev,n)/((n.t-prev.t)/1000):NaN}
@@ -439,10 +487,84 @@ function shiftFx(from,to){if(!c.anim||calm||!$("gear").animate)return;
 function watchGear(g,now){if(g===null){gNext=null;return}
  if(g!==gNext){gNext=g;gSince=now}
  if(g!==gShown&&now-gSince>=250){if(gShown!==null)shiftFx(gShown,g);gShown=g}}
+// ===== benzina: stima del consumo, serbatoio, pieni =====
+const VH=.998,KG=920,TQ=[[800,45],[1500,62],[2000,68],[3000,75],[4000,79],[5000,74],[6000,65],[7000,45]]; // cilindrata, peso con guidatore, coppia a pieno gas
+const torq=n=>{let i=1;while(i<TQ.length-1&&n>TQ[i][0])i++;const[a,b]=TQ[i-1],[x,y]=TQ[i];return b+(y-b)*Math.max(0,Math.min(1,(n-a)/(x-a)))};
+// potenza alle ruote per aria, rotolamento e accelerazione (W); le salite non si vedono, in media si compensano con le discese
+const need=(v,a)=>{const p=(KG*1.04*a+KG*9.81*.012+.5*1.2*.66*v*v)*v;return p>0?p/.92:p*.92};
+// litri/ora senza lettore: potenza richiesta + attriti del motore, resa 38%
+function flowMod(p,n){if(n<300)return 0;const fr=2.3e5*VH*1e-3*n/120;if(p<-.5*fr&&n>1300)return 0;return Math.max(.45,(Math.max(0,p)+fr)/.38/32.1e6*3600)}
+// litri/ora dall'aria aspirata (g/s): miscela 14,7 a 1; in rilascio l'iniezione si chiude
+function flowAir(g,n,v){const rev=n>0?g*60/n:0;return v>4&&n>1300&&rev<.08?0:g*3600/14.7/745}
+let fu={cap:30,lev:null,kO:1,kM:1,fills:[],cmp:[],a:{km:0,l:0,ok:0,ol:0,mk:0,ml:0},m:{eco:[0,0],sport:[0,0],off:[0,0]}};
+try{const q=JSON.parse(localStorage.k11fuel||"null");if(q&&Array.isArray(q.fills))fu={...fu,...q}}catch{}
+const fuSave=()=>{try{localStorage.k11fuel=JSON.stringify(fu)}catch{}};
+addEventListener("pagehide",fuSave);document.addEventListener("visibilitychange",()=>{if(document.hidden)fuSave()});
+const itn=(x,d=1)=>x.toFixed(d).replace(".",","),leggi=t=>{t=String(t).trim().replace(/\s/g,"");return t===""?NaN:+t.replace(",",".")};
+let fuAt=0,fuSv=0,fuF=0,fuU=null; // ultimo passo, ultimo salvataggio, litri/ora, media recente
+function fuelTick(now,n,src){const dt=(now-fuAt)/1000;if(dt<.5)return;fuAt=now;if(demo||watch===null||dt>3){fuF=0;fuU=null;fuelShow();return}
+ const air=od.air!=null&&now-od.aat<4000&&obdFresh(now),km=v*dt/1000,raw=n>300?(air?flowAir(od.air,n,v):flowMod(src?need(v,acc):0,n)):0,l=raw*(air?fu.kO:fu.kM)*dt/3600,a=fu.a;
+ fuF=l/dt*3600;a.km+=km;a.l+=l;if(air){a.ok+=km;a.ol+=raw*dt/3600}else{a.mk+=km;a.ml+=raw*dt/3600}
+ const m=fu.m[c.shift]||fu.m.off;m[0]+=km;m[1]+=l;if(fu.lev!==null)fu.lev=Math.max(-12,fu.lev-l);
+ const e=Math.exp(-dt/6);fuU=fuU?[fuU[0]*e+km,fuU[1]*e+l]:[km,l];if(now-fuSv>10000){fuSv=now;fuSave()}fuelShow()}
+function fuelShow(){const L=fu.lev,q=L===null?0:Math.max(0,Math.min(1,L/fu.cap));$("fi").style.width=q*100+"%";$("fi").classList.toggle("lo",q<.2);
+ const t=L===null?"Tocca per impostare la benzina":L>=0?itn(L)+" l alla riserva":"In riserva da "+itn(-L)+" l",u=fuU&&fuU[0]>.004?itn(Math.min(99,fuU[1]/fuU[0]*100))+" l/100 km":fuF>0?itn(fuF)+" l/h da fermo":"";
+ if($("ft").textContent!==t)$("ft").textContent=t;if($("fc").textContent!==u)$("fc").textContent=u}
+// consumo alla pompa: da un pieno all'orlo al successivo, contando anche i rabbocchi in mezzo
+function fuCalc(){let last=null,l=0,e=0;return fu.fills.map(f=>{const o={...f,real:null,d:null};l+=f.l;e+=f.l*f.p;if(f.full){if(last&&f.km&&last.km&&f.km>last.km){const d=f.km-last.km,x=l/d*100;o.d=d;o.eur=e;o.li=l;if(x>2&&x<25)o.real=x}last=f;l=0;e=0}return o})}
+function fuAdd(l,pr,km,full){const a=fu.a,f={t:Date.now(),l,p:pr,km,full,lev0:fu.lev,a0:{...a},k0:[fu.kO,fu.kM],obd:null,mod:null,pred:full&&fu.lev!==null?fu.cap-fu.lev:null};
+ if(full){if(a.ok>=20)f.obd=a.ol*fu.kO/a.ok*100;if(a.mk>=20)f.mod=a.ml*fu.kM/a.mk*100;f.app=a.km}
+ fu.fills.push(f);const r=fuCalc().at(-1);
+ // se l'app ha visto almeno metà dei km, la stima si corregge a metà strada verso il consumo vero
+ if(r.real&&a.km>=.5*r.d){const fix=(k,q,li)=>{if(q<.3*r.d)return k;const w=r.real/(li/q*100);return Math.max(.6,Math.min(1.6,k+(w-k)*.5))};fu.kO=fix(fu.kO,a.ok,a.ol);fu.kM=fix(fu.kM,a.mk,a.ml)}
+ fu.lev=full?fu.cap:fu.lev===null?null:Math.min(fu.cap,fu.lev+l);f.lev1=fu.lev;if(full)fu.a={km:0,l:0,ok:0,ol:0,mk:0,ml:0};fuSave();fuelShow()}
+function fuUndo(){const f=fu.fills.pop();if(!f)return;if(f.lev0!==null&&f.lev1!==null&&fu.lev!==null)fu.lev=f.lev0-(f.lev1-fu.lev);else fu.lev=f.lev0;[fu.kO,fu.kM]=f.k0;if(f.full)for(const k in fu.a)fu.a[k]+=f.a0[k];fuSave();fuelShow()}
+const pn=$("pn"),hs=$("hs");
+const pTot=()=>{const t=leggi($("pl").value)*leggi($("pp").value);$("pt").textContent=(t>0?itn(t,2):"0,00")+" €"};
+$("pl").oninput=$("pp").oninput=pTot;
+$("fb").onclick=()=>{$("pl").value=$("pk").value="";const f=fu.fills.at(-1);$("pp").value=f?itn(f.p,3):"";$("pu").checked=true;$("pe").textContent="";pTot();pn.showModal()};
+$("px").onclick=()=>pn.close();pn.onclick=e=>{if(e.target===pn)pn.close()};
+$("pf").onsubmit=e=>{e.preventDefault();const l=leggi($("pl").value),q=leggi($("pp").value),k=$("pk").value.trim()?leggi($("pk").value.replace(/\./g,"")):null,lk=[...fu.fills].reverse().find(f=>f.km),E=!(l>0&&l<=50)?"Scrivi i litri, per esempio 25,4.":!(q>=.5&&q<5)?"Scrivi il prezzo al litro, per esempio 1,749.":k!==null&&!(k>0&&k<2e6)?"Controlla i km.":k&&lk&&k<=lk.km?`I km devono superare quelli dell'ultimo pieno: ${lk.km}.`:"";
+ $("pe").textContent=E;if(E)return;fuAdd(l,q,k,$("pu").checked);pn.close();hist2()};
+const dd=t=>new Date(t).toLocaleDateString("it-IT",{day:"numeric",month:"short",year:new Date(t).getFullYear()===new Date().getFullYear()?undefined:"numeric"});
+const bar=(n,x,mx,cl="")=>x?`<div class="cr ${cl}"><span>${n}</span><i style="width:${Math.max(4,x/mx*100)}%"></i><b>${itn(x)}</b></div>`:"";
+function hist2(){const F=fuCalc(),R=F.filter(f=>f.real),z=R.at(-1),a=fu.a,M=["eco","sport"].map(k=>fu.m[k][0]>=5?fu.m[k][1]/fu.m[k][0]*100:0),mx=Math.max(8,z?.real||0,z?.obd||0,z?.mod||0,...M);let h="";
+ h+=`<h3>Livello e lancetta</h3><p class="nt">Sposta il cursore dove sta la lancetta della Micra: 0 è l'inizio della riserva.</p><input type="range" id="lv" min="0" max="100" step="5" value="${fu.lev===null?100:Math.round(Math.max(0,Math.min(1,fu.lev/fu.cap))*20)*5}" aria-label="Posizione della lancetta"><p id="lt"></p><div class="bt e"><button type="button" id="la">Annota soltanto</button><button type="button" class="k" id="ls">Allinea l'app</button></div>`;
+ if(fu.cmp.length){const D=fu.cmp.slice(-10);h+=`<p class="nt">Ultimi confronti (app meno lancetta): ${D.map(x=>(x.a>=x.r?"+":"")+itn((x.a-x.r)*fu.cap)+" l").join(", ")}</p>`}
+ h+="<h3>Litri ogni 100 km</h3>";
+ if(z){h+=bar("Pompa",z.real,mx)+bar("OBD",z.obd,mx,"o")+bar("Calcolo",z.mod,mx,"o");h+=`<p class="nt">Ultimo pieno: ${z.d} km, l'app era aperta per ${Math.round(z.app||0)}.${z.pred!==null&&z.pred!==undefined?` Litri previsti ${itn(z.pred)}, messi ${itn(z.l)}.`:""}</p>`}
+ else h+='<p class="nt">Il consumo vero arriva dal secondo pieno all’orlo, con i km segnati tutte e due le volte.</p>';
+ if(a.km>=1)h+=`<p class="nt">Da allora: ${itn(a.km)} km e ${itn(a.l)} l stimati, ${itn(a.l/a.km*100)} l/100 km.</p>`;
+ h+="<h3>Eco contro Sport</h3>"+(M[0]||M[1]?bar("Eco",M[0],mx,"ge")+bar("Sport",M[1],mx,"gs")+`<p class="nt">Stima su ${Math.round(fu.m.eco[0])} km in Eco e ${Math.round(fu.m.sport[0])} in Sport. Vale se le strade si somigliano.</p>`:'<p class="nt">Servono almeno 5 km in ogni modalità.</p>');
+ if(F.length){const e=F.reduce((x,f)=>x+f.l*f.p,0),km=R.reduce((x,f)=>x+f.d,0),re=R.reduce((x,f)=>x+f.eur,0);h+=`<div class="su"><div><b>${km?itn(re/km*100,2)+" €":"—"}</b><span>ogni 100 km</span></div><div><b>${itn(e,2)} €</b><span>${F.length===1?"speso in 1 pieno":`spesi in ${F.length} pieni`}</span></div></div>`}
+ h+=[...F].reverse().map(f=>`<div class="rw"><b>${dd(f.t)}</b><b>${itn(f.l*f.p,2)} €</b><span>${itn(f.l)} l a ${itn(f.p,3)} €${f.full?"":", parziale"}</span><span>${f.real?itn(f.real)+" l/100 km":f.km?f.km+" km":""}</span></div>`).join("");
+ h+=`<div class="bt e" style="margin-top:18px"><button type="button" id="hs1">Salva copia</button><button type="button" id="hs2">Carica copia</button></div>${F.length?'<button type="button" class="tl" id="hu">Elimina l’ultimo pieno</button>':""}<input type="file" id="hf" accept=".json,application/json" hidden><p class="nt" id="hm" role="status">I dati restano solo su questo telefono.</p>`;
+ $("hb").innerHTML=h;const pos=()=>$("lv").value/100,lt=()=>{$("lt").textContent=`Lancetta: ${itn(pos()*fu.cap)} l alla riserva`+(fu.lev===null?"":`. App: ${itn(Math.max(0,fu.lev))} l.`)};lt();$("lv").oninput=lt;
+ const note=()=>{if(fu.lev!==null){fu.cmp.push({t:Date.now(),a:fu.lev/fu.cap,r:pos()});if(fu.cmp.length>100)fu.cmp.shift()}};
+ $("la").disabled=fu.lev===null;$("la").onclick=()=>{note();fuSave();hist2()};$("ls").onclick=()=>{note();fu.lev=pos()*fu.cap;fuSave();fuelShow();hist2()};
+ $("hs1").onclick=()=>{const x=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(fu)],{type:"application/json"}));x.href=u;x.download="benzina-k11.json";x.click();setTimeout(()=>URL.revokeObjectURL(u),5000)};
+ $("hs2").onclick=()=>$("hf").click();$("hf").onchange=async e=>{try{const q=JSON.parse(await e.target.files[0].text());const ok=q&&Array.isArray(q.fills)&&q.fills.every(f=>[f.l,f.p,f.t].every(Number.isFinite)&&(f.km===null||Number.isFinite(f.km)))&&Array.isArray(q.cmp)&&q.cmp.every(x=>Number.isFinite(x.a)&&Number.isFinite(x.r))&&[q.cap,q.kO,q.kM].every(Number.isFinite)&&(q.lev===null||Number.isFinite(q.lev))&&Object.values(q.a||{}).length===6&&q.m?.eco&&q.m?.sport&&q.m?.off;if(!ok)throw 0;if(fu.fills.length&&!confirm("Sostituire lo storico attuale con la copia?"))return;fu=q;fuSave();fuelShow();hist2()}catch{$("hm").textContent="Questo file non è una copia valida."}};
+ if($("hu"))$("hu").onclick=()=>{if(confirm("Eliminare l'ultimo pieno?")){fuUndo();hist2()}};
+ if(!hs.open)hs.showModal()}
+$("toh").onclick=()=>{pn.close();hist2()};$("fg").onclick=hist2;$("hx").onclick=()=>hs.close();
+// modalità: Eco cerca la marcia più lunga che regge, Sport tiene il motore in tiro
+const mdShow=()=>{const m=$("md"),t={eco:"ECO",sport:"SPORT",off:"SPENTO"}[c.shift];m.className=c.shift;m.textContent=t;m.setAttribute("aria-label","Modalità di guida: "+t);$("shift").value=c.shift};
+$("md").onclick=()=>{c.shift=c.shift==="eco"?"sport":"eco";save();mdShow();sgT=null};
+let sgT=null,sgAt=0;
+function advise(g,n,now){let t=null;
+ if(c.shift!=="off"&&g>=0&&n>500&&v*3.6>8){const air=od.air!=null&&now-od.aat<4000?od.air*60/n/(.6*torq(n)/79):null,at=i=>rpmOf(v,i),load=i=>need(v,acc)/(torq(at(i))*at(i)*Math.PI/30);
+  if(c.shift==="eco"){if(acc>-.35&&!(air>.8))for(let i=4;i>g;i--)if(at(i)>=1600+Math.max(0,acc)*450&&load(i)<.75){t=i;break}
+   if(t===null&&g>0&&acc>-.5&&(n<1250||n<2000&&(air>.95||load(g)>.95))&&at(g-1)<4000)t=g-1}
+  else{if(g<4&&n>=c.sport)t=g+1;else if(g>0&&acc>.25&&n<3200&&at(g-1)<c.sport*.95)t=g-1}}
+ if(t!==sgT){sgT=t;sgAt=now}return t!==null&&now-sgAt>=(c.shift==="sport"&&t>g?150:900)?t:null}
+mdShow();fuelShow();$("cap").value=itn(fu.cap,0);$("cap").onchange=e=>{const x=leggi(e.target.value);if(x>=10&&x<=100){fu.cap=x;if(fu.lev!==null)fu.lev=Math.min(fu.lev,x);fuSave();fuelShow()}e.target.value=itn(fu.cap,0).replace(",0","")};
 let last=performance.now(),drawn=0;
 function tick(now){requestAnimationFrame(tick);needle(now);document.body.classList.toggle("running",watch!==null||!!demo);
  if(now-drawn<60)return;drawn=now;const dt=Math.min(.5,(now-last)/1000);last=now;
  if(demo){const t=(now-demo)/1000%50;const s=t<30?31*(1-Math.exp(-t/14)):Math.max(0,27.3-(t-30)*1.5);if(!fix||now-fix.at>=1000)onSpeed(s,now)}
+ if(fix&&watch!==null){const ob=od.kmh!=null&&now-od.kat<3000;
+  if(!lostAt&&now-fix.at>2500&&fix.s>14){lostAt=fix.t;lostW=now;acc=0}
+  if(lostAt&&(ob||now-lostW<60000)){fix.at=now;acc=0;if(ob)fix.s=od.kmh*.968/3.6;say(ob?"GPS perso: velocità dall'OBD":"GPS perso: tengo l'ultima velocità")}}
  const age=fix?(now-fix.at)/1000:99,live=age<4;
  if(live){const target=Math.max(0,fix.s+acc*Math.min(age,1));v+=(target-v)*(1-Math.exp(-dt/.25))}
  else if(watch!==null&&fix)say("Segnale GPS perso.");
@@ -454,8 +576,8 @@ function tick(now){requestAnimationFrame(tick);needle(now);document.body.classLi
  $("gear").textContent=ok||lock!==null?gear+1+"ª":neu?"N":"—";$("mode").textContent=lock!==null?"bloccata":free?(mv?"folle o frizione":approx?"non sentito":n?"dal suono":"motore spento?"):h!==null?"dal suono":"stimata";
  $("m").classList.toggle("over",n>=c.red);
  // solo con la marcia certa: con quella stimata la luce non avrebbe senso
- const th=c[c.shift],sure=th&&ok&&n&&gear<4&&(h!==null||lock!==null||demo),sg=sure?Math.max(0,Math.min(7,Math.floor((n-th*.75)/(th*.25)*7))):0,hit=sure&&n>=th;
- const L=$("sl");L.className=(c.shift==="off"?"no ":"")+c.shift+(hit?" now":"");for(let i=0;i<7;i++)L.children[i].className=i<sg?(c.shift==="eco"||i<4?"a":"b"):"";
+ const th=c[c.shift],sure=th&&ok&&n&&gear<4&&(h!==null||lock!==null||demo),sg=sure?Math.max(0,Math.min(7,Math.floor((n-th*.75)/(th*.25)*7))):0,G0=obdFresh(now)?obdGear(od.rpm,v):null,ag=obdFresh(now)?(G0===null?-1:G0):ok&&n&&(h!==null||lock!==null||demo)?gear:-1,sug=advise(ag,obdFresh(now)?od.rpm:n,now),hit=sug!==null&&sug>ag;
+ const L=$("sl");L.className=(c.shift==="off"?"no ":"")+c.shift+(hit?" now":"");for(let i=0;i<7;i++)L.children[i].className=i<(hit?7:sg)?(c.shift==="eco"||i<4?"a":"b"):"";
  shown=[ok&&(h!==null||lock!==null)?gear+1:h===5?0:-1,n];
  if(c.sample){const q=log?Math.floor((now-log.t0)/1000):0,t=!log?"Registrazione ferma":log.length>=4800?"Diario pieno: salvalo":`Registro ${Math.floor(q/60)}:${String(q%60).padStart(2,"0")}, marcia ${real>0?real:{0:"N","-1":"non indicata","-2":"R"}[real]}`;if($("ss").textContent!==t)$("ss").textContent=t}
  const O=obdFresh(now),ov=live?v:od.kmh!=null&&now-od.kat<3000?od.kmh/3.6:0,og=O?obdGear(od.rpm,ov):null,oN=O&&og===null&&ov<1.5&&od.rpm>0;
@@ -466,6 +588,8 @@ function tick(now){requestAnimationFrame(tick);needle(now);document.body.classLi
  if(O){$("gd").textContent=og!==null?og+1:oN?"N":"—"}
  // il numero nuovo compare solo insieme allo scorrimento, non un attimo prima
  if((O?og!==null||oN:ok||lock!==null||neu)&&gShown!==null){$("gear").textContent=gShown?gShown+"ª":"N";$("gd").textContent=gShown||"N"}
+ $("mode").classList.toggle("sug",sug!==null);$("mode").classList.toggle("dn",sug!==null&&sug<ag);if(sug!==null)$("mode").textContent=(sug>ag?"▲ ":"▼ ")+(sug+1)+"ª";
+ fuelTick(now,O?od.rpm:n,O?og!==null:ok);
  rows.forEach((b,i)=>{const q=mv?rpmOf(v,i):0;b.children[1].style.width=Math.min(100,q/MAX*100)+"%";b.children[2].textContent=mv?(q>9000?"oltre":R(q)):"—";
   b.classList.toggle("on",(ok||lock!==null)&&i===gear);b.classList.toggle("hot",q>=c.red);b.setAttribute("aria-pressed",lock===i)});
 }
