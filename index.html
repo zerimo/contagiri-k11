@@ -84,6 +84,26 @@ body.neon{--gc:#ffe600!important;--ink:#eafcff;--dim:#c58cff;--go:#ff2bd6;--line
 .neon.bar:not(.short) .pair{margin:26px 0 30px}.neon.bar:not(.short) .pair b,.neon.bar:not(.short) .pair #rpm{font-size:clamp(44px,14vw,84px)}.neon.bar:not(.short) .pair #gear,.neon:not(.short) #ghost{font-size:clamp(90px,34vw,180px)}
 .neon .act #rec.on{background:#e02a2a;border-color:#ff5a5a;color:#fff}
 #obdb,#calr,#oble{min-height:48px;border-radius:24px;border:1px solid #444b50;background:none;color:var(--ink);font:inherit}#calr,#oble{padding:0 20px;margin-bottom:10px}#obdb.on{border-color:#3fd06a}.neon #obdb{border:2px solid #00f0ff;border-radius:8px;color:#00f0ff}
+/* schermo diviso: strumento, giri, km/h e marcia stanno sempre dentro la finestra */
+.short main{display:flex!important;flex-direction:column;max-width:none}
+.short main>section:first-of-type{order:0;box-sizing:border-box;width:100%;height:calc(100svh - 34px);min-height:150px;max-height:330px;display:flex!important;flex-direction:column;gap:4px;padding-bottom:6px}
+.short #sl{flex:none;margin:2px 0}
+.short.bar #bar{flex:1 1 0;min-height:0;width:100%;margin:0}
+.short.bar .pair{flex:none;margin:0;align-items:end}
+.short.bar .pair b,.short.bar .pair #rpm{font-size:clamp(26px,min(11vw,13svh),46px)}
+.short.bar .pair #gear,.short.bar #ghost{font-size:clamp(52px,min(26vw,29svh),104px)}
+.short:not(.bar) main>section:first-of-type{display:grid!important;grid-template:auto minmax(0,1fr)/minmax(0,3fr) minmax(0,2fr);gap:4px 12px}
+.short:not(.bar) #sl{grid-column:1/-1}
+.short:not(.bar) #dial{width:100%;height:100%;max-height:none;min-height:0;margin:0}
+.short:not(.bar) .pair{display:flex;flex-direction:column-reverse;justify-content:center;align-items:center;gap:6px;margin:0;text-align:center;min-width:0}
+.short:not(.bar) .pair>span{text-align:center;width:100%;grid-area:auto}
+.short:not(.bar) .pair b,.short:not(.bar) .pair #rpm{font-size:clamp(22px,min(9vw,10svh),36px);line-height:1.05}
+.short:not(.bar) .roll{display:block}
+.short:not(.bar) .pair #gear,.short:not(.bar) #ghost{font-size:clamp(56px,min(26vw,32svh),110px);line-height:1;color:var(--gc,var(--go))}
+.short:not(.bar) .gbox{display:none}
+.short:not(.bar) .pair{flex-direction:column}.short:not(.bar) .pair #gear{display:block!important}
+.short:not(.bar) .pair>span:nth-child(3){order:0}.short:not(.bar) .pair>span:nth-child(1){order:1}.short:not(.bar) .pair>span:nth-child(2){order:2}
+@media(max-height:290px){.short #st,.short #mode{display:none!important}.short main>section:first-of-type{height:calc(100svh - 12px)}}
 </style></head><body><main id="m">
 <p id="st" role="status">Premi Avvia e consenti la posizione.</p>
 <section>
@@ -98,7 +118,7 @@ body.neon{--gc:#ffe600!important;--ink:#eafcff;--dim:#c58cff;--go:#ff2bd6;--line
 <p id="obds" style="white-space:pre-line;overflow-wrap:anywhere;text-align:center;font-size:13px;color:var(--dim);margin:0 0 10px"></p>
 <details id="cal"><summary>Taratura con OBD</summary>
 <p id="calt" style="font-size:14px;white-space:pre-line"></p>
-<button id="calr">Azzera la taratura</button> <button id="oble">Collega con Bluetooth LE</button><p style="font-size:12px;color:var(--dim)">Versione OBD 3</p></details>
+<button id="calr">Azzera la taratura</button> <button id="oble">Collega con Bluetooth LE</button><p style="font-size:12px;color:var(--dim)">Versione 4</p></details>
 <details id="more"><summary>Marce e microfono</summary>
 <section id="gears"></section>
 <section id="ear"><p><b id="hear">Microfono spento</b></p><canvas id="sp" role="img" aria-label="Spettro del suono con le frequenze attese per ogni marcia"></canvas>
@@ -261,7 +281,7 @@ function dial(){
   s+=`<path d="M${a} ${b}L${x} ${y}" stroke="${sp&&n>=c.red?(M||m?"#fff":K.hot):K.ink}" stroke-width="${M?5:m?3:1.4}"/>`}
  for(let k=0;k<=8;k++){const[x,y]=pt(sp?127:125,k*1000);s+=`<text x="${x}" y="${+y+13}" text-anchor="middle" fill="${k*1000>=c.red?K.hot:K.ink}" font-size="${sp?38:36}" font-weight="700" ${sp?'font-style="italic"':""}>${k}</text>`}
  s+=`<text x="200" y="146" text-anchor="middle" fill="${K.sub}" font-size="14" letter-spacing="2">GIRI × 1000</text>
- <rect x="162" y="262" width="76" height="84" rx="${sp?16:6}" fill="${K.win}" stroke="${K.sub}" stroke-opacity=".45"/><clipPath id="gw"><rect x="162" y="262" width="76" height="84"/></clipPath><g clip-path="url(#gw)"><text id="gd" x="200" y="328" text-anchor="middle" fill="${K.gear}" font-size="68" font-weight="700">—</text><text id="gd2" x="200" y="328" text-anchor="middle" fill="${K.gear}" font-size="68" font-weight="700" opacity="0"></text></g>
+ <g class="gbox"><rect x="162" y="262" width="76" height="84" rx="${sp?16:6}" fill="${K.win}" stroke="${K.sub}" stroke-opacity=".45"/><clipPath id="gw"><rect x="162" y="262" width="76" height="84"/></clipPath><g clip-path="url(#gw)"><text id="gd" x="200" y="328" text-anchor="middle" fill="${K.gear}" font-size="68" font-weight="700">—</text><text id="gd2" x="200" y="328" text-anchor="middle" fill="${K.gear}" font-size="68" font-weight="700" opacity="0"></text></g></g>
  <g id="shade" opacity="${K===SKIN.ivory?.18:.4}"><path d="M196 236L199 36L201 36L204 236Z" fill="#000"/></g>
  <g id="needle"><path d="M194 240L198.5 34L201.5 34L206 240Z" fill="${K.ndl}"/><path d="M200 240L200 34L201.5 34L206 240Z" fill="${K.ndl2}"/></g>
  <circle cx="200" cy="200" r="25" fill="url(#hub)" stroke="#000" stroke-opacity=".6"/>`;
@@ -283,7 +303,7 @@ function dial(){
  $("bar").innerHTML=`${panel}<clipPath id="bc"><rect id="bw" x="0" y="0" width="0" height="108"/></clipPath>${q}<g clip-path="url(#bc)">${o}</g>${k}`;
  document.body.style.setProperty("--gc",sp?"#ff7a1a":"#eadfbd")}
 dial();
-function look(){const sh=innerHeight<600&&innerWidth<620,b=c.skin==="neon"||c.look==="bar"||c.look==="auto"&&sh;document.body.classList.toggle("neon",c.skin==="neon");document.body.classList.toggle("bar",b);const was=document.body.dataset.f,f=[c.skin,sh].join();document.body.classList.toggle("short",sh);if(was!==f){document.body.dataset.f=f;dial()}}
+function look(){const half=innerHeight<600&&innerWidth<620,b=c.skin==="neon"||c.look==="bar"||c.look==="auto"&&half,sh=half||b&&innerHeight<450;document.body.classList.toggle("neon",c.skin==="neon");document.body.classList.toggle("bar",b);const was=document.body.dataset.f,f=[c.skin,sh].join();document.body.classList.toggle("short",sh);if(was!==f){document.body.dataset.f=f;dial()}}
 let real=-1; // marcia dichiarata dal passeggero: 1-6, 0 folle, -2 retro, -1 non indicata
 $("gb").innerHTML=[1,2,3,4,5,6,0,-2,-1].map(g=>`<button data-g="${g}" aria-pressed="${g===-1}" aria-label="${g>0?"Marcia "+g:{0:"Folle","-1":"Non so","-2":"Retromarcia"}[g]}">${g>0?g:{0:"N","-1":"?","-2":"R"}[g]}</button>`).join("");
 $("gb").onclick=e=>{const b=e.target.closest("button");if(!b)return;real=+b.dataset.g;for(const x of $("gb").children)x.setAttribute("aria-pressed",x===b)};
@@ -409,7 +429,7 @@ const rows=[...document.querySelectorAll(".g")];
 // animazione del cambio: salendo il nuovo numero scende dall'alto, scalando sale dal basso
 let gShown=null,gNext=null,gSince=0,obdTrue=-1;
 function shiftFx(from,to){if(!c.anim||calm||!$("gear").animate)return;
- const bar=document.body.classList.contains("bar"),el=bar?$("gear"):$("gd"),old=bar?$("ghost"):$("gd2");
+ const bar=document.body.matches(".bar,.short"),el=bar?$("gear"):$("gd"),old=bar?$("ghost"):$("gd2");
  const up=to>from?1:-1,d=bar?el.parentNode.getBoundingClientRect().height+"px":"84px",o={duration:320,easing:"cubic-bezier(.25,.8,.3,1)"};
  old.textContent=from?(bar?from+"ª":from):"N";
  el.getAnimations().forEach(a=>a.cancel());old.getAnimations().forEach(a=>a.cancel());
